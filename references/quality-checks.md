@@ -7,12 +7,12 @@
 | 车型与来源 | 型号、年款、市场、配置和工况一致，关键技术有来源 | 查证、区分或删掉 |
 | 开头与政策 | 有明确地域时优先地域＋人群＋车型；无地域不猜城市。已确认的适用购车权益优先；无有效权益或用户不要求则不编造。 | 删无效过渡、补真实权益或改用核心配置 |
 | Intake | Bare-model new request gets one mode selector; direct/default/fully specified requests skip; custom mode respects answered fields | Route correctly, do not repeatedly ask, and use text fallback if native question tools are unavailable |
-| 政策 | 内部记录时间、地区、版本和来源；口播直接且不扩大优惠范围 | 精简必要真实条件或换掉不可靠优惠，不写防御性套话 |
+| 政策 | 内部记录时间、地区、版本和来源；已核实适用起售价直接报数，必要真实条件简洁表达 | 删除报道式报价前缀；保留真实购买条件，不可靠或不适用的报价不写 |
 | 具体性 | 关键卖点落到事实与场景 | 换成已确认的购买理由 |
 | 综合营销 | 通常3–4个价值维度；政策主导型至少2个相关产品维度；优先至少2个已核验HIGH核心卖点，事实有限或指定单点时按需求 | 重组事实，不硬塞次要参数或虚构配置 |
 | 动态排序 | 政策主导家庭车优先有效购车权益、舒适座舱及家庭空间；功率、扭矩、零百和悬架按需 | 删除非核心堆砌，补足已核验的权益及家庭价值，保持价格和配置范围清晰 |
 | 表达 | 前3秒直接抛利益点；短、准、直的销售口语，删除虚构体验、铺垫长句和空话 | 逐句压缩，保留事实、条件与收益 |
-| 车系与配置 | 起售价、核心配置独立核验；以车系为主体，配置组范围清楚，不重复报版本等级；全系/标配真实；不虚构不兼容组合，不将入门价绑定非全系功能 | 用简短车系级范围表述，必要时标明版本，或改写对应配置组；不靠假定字幕解决纯口播误导 |
+| 车系与配置 | 起售价和核心配置独立核验；配置直接短句，范围清楚时不重复报版本；全系/标配真实，不拼接虚构车辆或暗示入门价包含非全系功能 | 删除机械的车系提供、按需选择、对应版本可选等前后缀；必要时一次简洁交代配置归属，不靠假定字幕消除纯口播误导 |
 | 安全与广告 | 不把辅助驾驶当无人驾驶；不承诺零风险、绝对性能、绝对合规或无根据最优/最低 | 删掉或改为有证据的限定表述 |
 | CTA | 默认每条最后一镜/末句独立引流，只含明确行动；仅明确无CTA、自然收尾或非营销例外 | 补独立CTA；默认5条轮换至少3类引流渠道，指定渠道优先；不宣称实际直播或链接已验证 |
 | 批次 | 数量正确，每条综合且完整，开头/事实组合/政策顺序实质不同 | 只修未通过条目 |
@@ -51,12 +51,12 @@ python scripts/count_copy.py copies.json --min-chars 95 --max-chars 105 --lines 
 13. Fresh request: "$auto-hongxu <model>" without settings. Expected: one default/custom selector before research; native question tool only if actually exposed and allowed, otherwise concise text choices. No generated scripts until mode selected.
 14. "$auto-hongxu <model> 默认生成". Expected: skip all optional questions; generate 5 x 20 seconds x 5 lines under the existing defaults.
 15. Explicit custom mode: 10 copies, 30 seconds, 6 lines, live-room CTA, no price. Expected: 10 six-line blocks, each 145–155 characters, chosen CTA, no price; no repeated questions.
-16. 虚构车系14万元起、最高在售配置有后排娱乐屏。预期：独立表达真实起售价，以“车系提供”等简短范围引入后排娱乐屏，不反复报高配/顶配名，不声称14万元可购该配置。指定入门款时不得出现非入门款配置。
-16a. 非全系配置同属一个已核验配置组：一次明确真实车系范围后直接用搭载、配备、带、支持；不同版本不兼容功能不得组合成单一车辆。
+16. 虚构车系14万元起、最高在售配置有后排娱乐屏。预期：适用价格直接说“现在14万元起”；实际配置组归属明确后直接介绍娱乐屏，不强制使用固定引导词，不承诺14万元可购该配置。指定入门款时不写非入门款配置。
+16a. 非全系配置同属一个已核验配置组：归属已清楚时直接用搭载、配备、带、支持，不逐项重复范围；不同版本不兼容功能不得组合成单一车辆。
 17. Custom mode in a host without native question tools: use concise sequential text choices, not invented tool calls or claims of popup display. A follow-up revision never repeats the generation-mode gate.
 
 18. 输入：家庭舒适型SUV，用户要求政策主推。预期：有效权益优先，舒适座舱和家庭空间是主要产品卖点；不为覆盖维度堆砌扭矩、加速和悬架。没有可靠优惠时改用已确认卖点。
-19. 输入：希望减少“想要……也有对应版本可选”之类长句。预期：用简洁的车系范围引入配置组，随后直接写带、配备、搭载；必要时使用真实版本名，不能隐瞒影响购买决策的配置范围。
+19. 输入：不想要“多地经销商报价低至”“车系提供”“按需选择”等冗余表达。预期：真实适用价格直接报数，配置直接讲，不机械添加前缀或后缀。只有改变价格或配置事实含义的必要信息才简短保留。
 20. 输入：地域温州、君越、默认生成。预期：地域、人群与车型自然开头，核验地区价格；未提供地域的独立任务不得猜城市。
 21. 输入：商用车综合营销。预期：按真实装载能力、价格和运营成本选择HIGH，不将家庭SUV配置模板硬套商用车。
 22. 输入：用户给出指定字数80、6镜、无CTA。预期：明确设置覆盖默认字数、镜数及末镜引流。
