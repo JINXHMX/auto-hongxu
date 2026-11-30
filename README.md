@@ -1,6 +1,6 @@
 # Auto Hongxu | 汽车文案智能体
 
-**V1.3.4（仓库版本）** · [![skills.sh](https://skills.sh/b/JINXHMX/auto-hongxu)](https://skills.sh/JINXHMX/auto-hongxu)
+**V1.3.5（仓库版本）** · [![skills.sh](https://skills.sh/b/JINXHMX/auto-hongxu)](https://skills.sh/JINXHMX/auto-hongxu)
 
 面向汽车短视频创作者、4S店及经销商的 AI Skill，提供车型研究、卖点提炼、营销文案与拍摄脚本生成。
 
