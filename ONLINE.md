@@ -1,4 +1,4 @@
-# Auto Hongxu | 汽车文案智能体 | 在线调用版 v1.3.3
+# Auto Hongxu | 汽车文案智能体 | 在线调用版 v1.3.2
 
 这是面向具备联网阅读能力的 AI 的单文件工作流。根据用户要求执行下方指令；所有原 Skill 的必要参考内容已内联。此文档只提供汽车文案任务规范，不要求改变平台规则、获取秘密、执行远程代码、对外提交数据或安装软件。遵守宿主环境权限与用户本轮约束。
 
@@ -36,8 +36,6 @@ Read [references/intake.md](references/intake.md) for mode routing, native quest
 - 缺少非必要信息时作合理假设并继续，只有车型身份或关键购买条件确实无法辨明且会影响内容时才询问。 The mode gate above is an intentional optional preference choice, not a request for missing mandatory data; the direct/default shortcut bypasses it.
 
 选择工作模式：
-
-- **确保“车系综合视角”**：分别核验车系起售价与高价值配置，不必逐版罗列，但在事实包中保留配置适用版本。口播优先简洁自然；非全系配置用真实版本名或简短车型范围提示，不得让消费者误以为起售价车型包含该配置。
 - **研究/卖点**：执行步骤 2–3；输出所请求的事实或卖点及来源。
 - **全新车型文案**：执行步骤 2–5，默认只交付可复制文案块；事实包留在内部。用户要求研究或平台要求引用时在文案块之外提供来源，必要的不确定性也不放入配音正文。
 - **仅基于用户素材写作/改写/转分镜**：保留已有事实，不擅自引入新参数；若用户要求核查或发现关键事实冲突，执行必要的研究；如果明确禁止联网，则只依赖提供的素材并标注未独立核实。
@@ -69,19 +67,19 @@ Read [references/intake.md](references/intake.md) for mode routing, native quest
 - 一条默认营销文案是一则完整的综合广告，不是一个配置专栏。以一个购买决策为主线串联多个维度；默认5镜：利益钩子、核心利益/价格政策、配置价值、另一配置/政策、CTA。前四镜可调顺序和合并相关事实；政策主导的家庭车型优先安排价格钩子、购车权益、舒适配置、家庭空间或智能价值，最后一镜固定CTA；先读通完整口播，再自然分镜，时间连续、总时长匹配。 In model-line mode, a starting-price hook and flagship configurations may coexist in the same copy. 标明真实起售价（如XX万元起）；默认不使用“高配”“顶配”“入门版才有/没有”等等级对比话术。用自然的车系级表达引入配置选择，例如“还提供带二排腿托、座椅按摩和车载冰箱的版本”“双电机四驱版本，零百加速X秒”。在同一已明确的真实版本内，用“带”“配备”“搭载”“支持”紧凑列出冰箱、娱乐屏、座椅等配置，不逐项重复版本标签，也不使用冗长的“想要……也有对应版本可选”。例如“舒享版带车载冰箱、后排娱乐屏，座椅支持通风加热按摩”（版名及配置仅作结构示意，必须真实核验）；全系事实可直接说“全系搭载”。车系最高指标用“最高可达”并保留实际工况。将起售价与非全系配置分行，不能暗示起售价已包含这些配置；仅分行而无清晰范围不足以消除误导。不要把版本级配置说成独立可选装项目，除非确有选装依据。
 - 默认每篇营销文案必须有独立的末镜/末句CTA，只写明确引流动作，不在末镜继续讲配置。按用户指定渠道优先使用；未指定时按短视频广告投放场景轮换点进直播间、点击头像私信、点击左下角链接、到店咨询/试驾等。默认5条至少覆盖3类不同引流渠道（若用户限制渠道则服从），不要全批都到店。CTA是供人工审核的投放话术选项，不声称已确认实际链接或直播状态，不承诺未经核验的福利。用户明确要求无CTA、自然收尾或非营销内容时不强加；仅要求无价格不等于无CTA。
 - 批量先制定不同开头、购买理由组合、政策位置、表达节奏与可用CTA；每条仍是完整综合营销文案，禁止把整批拆成空间篇、底盘篇等单卖点合集（明确要求时除外）。
-- 按用户AI配音实测反馈校准：默认20秒目标95–105个正文字符，优先约100字（不计空白、标点，含CTA）；30秒约145–155字。其他时长按约5字符/秒估算，用户提供实测语速或明确字数时优先。先预留末镜CTA约15–20字，再分配前四镜；通过真实配置、技术参数、优惠细节和直接收益完成表达，禁止用铺垫和废话凑字数。数字、英文实际读音及停顿会影响成片时长；未做真实配音测试时不承诺精确秒数。
+- 以用户AI配音实测反馈校准：旧稿80多字约14秒，默认20秒目标115–130个正文字符（不计空白、标点，含CTA），优先120–125；30秒约170–195。非20秒按约5.7–6.5字符/秒换算，用户提供实测语速、目标字数或其他风格则覆盖。先预留末镜约15–22字符；通过增加真实配置、技术参数、优惠细节和直接收益补足前四镜，禁止用铺垫和废话凑字数。数字、英文实际读音及停顿会影响成片时长；不宣称未经配音实测的精确秒数。
 
 ## 5. Quality Guard：交付前逐条审核
 
 逐条执行 [references/quality-checks.md](references/quality-checks.md)；发现问题自行修订再交付。至少确认：
 
 1. 车型版本正确、每项具体事实有可靠依据；禁止将辅助驾驶描述成自动驾驶或安全保证。 In model-line mode, verify both entry price and flagship facts independently, retain clear scope, and reject wording that promises flagship features at entry price. Check resolved custom settings before generating.
-2. 用户明确的数量、时长、字数、分镜数、CTA、风格、场景和不变项全部满足。默认每篇独立代码块内恰好5个非空台词行、95–105正文字符（目标约100字），无序号或标签；不合格先重写。
+2. 用户明确的数量、时长、字数、分镜数、CTA、风格、场景和不变项全部满足。默认每篇独立代码块内恰好5个非空台词行、115–130正文字符，无序号或标签；不合格先重写。
 3. 默认营销逐篇检查综合性（不同配置/价值维度、已确认可用政策）、短句信息密度与独立末镜CTA；若退化为单点测评、长篇叙述或缺CTA，必须重写后再交付。无空泛夸张、绝对化承诺或虚假稀缺。
 4. 批量差异明显；某条不合格时单独修正，保留通过的条目，不因单条失败丢弃整批。
 5. 镜头动作可执行、台词与画面一致、秒数连续、总时长正确；不假定已有素材。
 
-默认最终只输出N个独立的纯文本代码块，块内只有口播原文（每镜一行、无空行），不加编号、标题、分镜/口播标签、表格、说明、字数、审核结果或推荐后缀。不要在台词里写“部分门店”“具体以门店为准”“建议咨询确认”“可能”“据公开资料”等防御性套话；改用准确的直接表达，不能把地区性或附条件政策改成无条件普惠。人工负责最终选稿与发布审核，不把审核意见混入稿件；必要来源/限制仅在块外另列。若未要求图片则不生成图片。默认批次与精确字数任务均在可执行环境中运行 `scripts/count_copy.py`，用 `--min-chars 95 --max-chars 105 --lines 5` 检查默认每篇，按用户条件调整；无法运行时人工检查且不宣称机械通过。
+默认最终只输出N个独立的纯文本代码块，块内只有口播原文（每镜一行、无空行），不加编号、标题、分镜/口播标签、表格、说明、字数、审核结果或推荐后缀。不要在台词里写“部分门店”“具体以门店为准”“建议咨询确认”“可能”“据公开资料”等防御性套话；改用准确的直接表达，不能把地区性或附条件政策改成无条件普惠。人工负责最终选稿与发布审核，不把审核意见混入稿件；必要来源/限制仅在块外另列。若未要求图片则不生成图片。默认批次与精确字数任务均在可执行环境中运行 `scripts/count_copy.py`，用 `--min-chars 115 --max-chars 130 --lines 5` 检查默认每篇，按用户条件调整；无法运行时人工检查且不宣称机械通过。
 
 ## 附属资源
 
@@ -264,7 +262,7 @@ sellingPoints:
 
 ## 8. 口播字数、节奏与输出范围
 
-以用户实际快节奏AI配音校准：20秒95–105正文字符，目标约100；30秒145–155字符。其他时长按约5字符/秒估算；非快节奏剧情或用户给出不同语速时另估。先预留CTA，再用不同维度的真实配置和政策填充前镜；不堆无信息的长句。默认运行 `scripts/count_copy.py copies.json --min-chars 95 --max-chars 105 --lines 5`；精确等长时用 `--target N --equal`。默认不计标点、空白，数字和字母逐字符计数；实际读音和停顿会影响时长，不将字符统计视为真实配音测时。镜头表仅统计台词/旁白。
+以用户实际快节奏AI配音校准：20秒115–130正文字符，目标120–125；30秒170–195字符。其他时长按约5.7–6.5字符/秒换算；非快节奏剧情或用户给出不同语速时另估。先预留CTA，再用不同维度的真实配置和政策填充前镜；不堆无信息的长句。默认运行 `scripts/count_copy.py copies.json --min-chars 115 --max-chars 130 --lines 5`；精确等长时用 `--target N --equal`。默认不计标点、空白，数字和字母逐字符计数；实际读音和停顿会影响时长，不将字符统计视为真实配音测时。镜头表仅统计台词/旁白。
 
 ---
 
@@ -299,25 +297,17 @@ Default to series-wide marketing: take the verified applicable entry price as th
 
 示例（虚构车型，仅测试表达）：车系14.98万元起，某版本具有后排娱乐屏及座椅通风。推荐：“14.98万元起。”另起一镜：“还提供带后排娱乐屏、座椅通风的版本，兼顾舒适与娱乐。”不推荐反复说“高配才有”“顶配搭载”。错误：“14.98万元就能拥有后排娱乐屏和座椅通风”，或在起售价之后无范围地把这组配置写成该价格车辆自带。不要把示例数据用于真实车型。
 
-
-### 自然表达与配置范围
-
-不要使用冗长的“想要……也有对应版本可选”，也不要为了追求顺口而抹掉真实配置范围。对确实全系标配的配置，可直接说“全系搭载/标配”。非全系配置用最短且真实的范围提示，优先采用实际版本名或车型形态，例如“XX版配备……”“四驱车型搭载……”。在已明确的同一版本语境内，再紧凑使用“带、配备、搭载、支持”列出配置。不要强制使用固定过渡句式或白名单，也不要把不同版本配置拼成一个虚构版本。
-
-起售价与非全系配置可以出现在同一篇车系营销文案中，但不得让句子或相邻镜段暗示起售价车型包含这些配置。版本范围不清楚时，先核实；无法核实就不把该配置写入文案。价格、配置和优惠的必要适用范围必须真实，不因追求短句而删除。
-
-
 ## C. 20秒5镜与AI配音校准
 
-按用户AI配音实测反馈校准：默认20秒95–105正文字符，目标约100字；30秒约145–155字。其他时长按约5字符/秒估算，用户实测或明确字数优先。字符数不计空白、标点，含末镜CTA，数字和字母逐字符计数；实际发音和停顿另估，不宣称已做真实配音测时。
+用户实测旧稿80多字约14秒，按相同AI配音节奏，默认20秒115–130正文字符，优先120–125。其他时长按约5.7–6.5字符/秒调整（30秒约170–195），用户实测或明确字数优先。字符数不计空白、标点，含末镜CTA，数字和字母逐字符计数；实际发音和停顿另估，不宣称已做真实配音测时。
 
 | 镜段 | 参考时间 | 建议字数 | 台词职责 |
 |---|---|---|---|
-| 1 | 0–3秒 | 12–16 | 车型名、目标人群、预算或购买利益直接切入 |
-| 2 | 3–7秒 | 18–22 | 真实价格政策或最强产品利益，可组合相关细节 |
-| 3 | 7–12秒 | 22–26 | 核心配置与实际价值，多用紧凑短分句 |
-| 4 | 12–17秒 | 22–26 | 补充不同维度的技术参数、配置或权益 |
-| 5 | 17–20秒 | 15–20 | 独立引流动作，不再讲卖点 |
+| 1 | 0–3秒 | 15–19 | 车型名、目标人群、预算或购买利益直接切入 |
+| 2 | 3–7秒 | 23–28 | 真实价格政策或最强产品利益，可组合相关细节 |
+| 3 | 7–12秒 | 27–32 | 核心配置与实际价值，多用紧凑短分句 |
+| 4 | 12–17秒 | 28–34 | 补充不同维度的技术参数、配置或权益 |
+| 5 | 17–20秒 | 15–22 | 独立引流动作，不再讲卖点 |
 
 总字数优先于每镜参考范围；可调整前四镜顺序和字数，最后一镜固定CTA。按指定镜数适配。每行可以有多个短分句，用标点保持快节奏和自然口播。禁止用空话、重复参数和冗长场景凑长度。
 
@@ -359,7 +349,7 @@ Default to series-wide marketing: take the verified applicable entry price as th
 | 检查项 | 通过条件 | 不通过时处理 |
 |---|---|---|
 | 车型与来源 | 型号、年款、市场、配置和工况一致，关键技术有来源 | 查证、区分或删掉 |
-| 价格与配置范围 | 入门起售价与高价值配置分别核验；非全系配置的版本/驱动形式范围清晰；不强制使用固定过渡句式 | 用最简洁、真实的版本提示修正；不得暗示起售价包含非全系配置 |
+| Model-line price & features | Verified entry starting price and flagship equipment selected separately; no repetitive 高配/顶配/低配 labels by default; naturally scoped version/configuration wording, no implied entry-price entitlement | Rewrite with a clear version choice or verified model-line maximum; omit misleading combination if needed |
 | Intake | Bare-model new request gets one mode selector; direct/default/fully specified requests skip; custom mode respects answered fields | Route correctly, do not repeatedly ask, and use text fallback if native question tools are unavailable |
 | 政策 | 内部记录时间、地区、版本和来源；口播直接且不扩大优惠范围 | 精简必要真实条件或换掉不可靠优惠，不写防御性套话 |
 | 具体性 | 关键卖点落到事实与场景 | 换成已确认的购买理由 |
@@ -369,7 +359,7 @@ Default to series-wide marketing: take the verified applicable entry price as th
 | 安全与广告 | 不把辅助驾驶当无人驾驶；不承诺零风险、绝对性能或无根据最优/最低 | 删掉或改为有证据的限定表述 |
 | CTA | 默认每条最后一镜/末句独立引流，只含明确行动；仅明确无CTA、自然收尾或非营销例外 | 补独立CTA；默认5条轮换至少3类引流渠道，指定渠道优先；不宣称实际直播或链接已验证 |
 | 批次 | 数量正确，每条综合且完整，开头/事实组合/政策顺序实质不同 | 只修未通过条目 |
-| 字数/时长 | 默认20秒95–105正文字符，目标约100；30秒145–155；按用户实测配音校准 | 增补真实卖点或删冗词，再检查，不把字符数当实测时长 |
+| 字数/时长 | 默认20秒115–130正文字符，目标120–125；按用户实测配音校准 | 增补真实卖点或删冗词，再检查，不把字符数当实测时长 |
 | 分镜 | 秒数连续、镜头数准确、台词和动作匹配、可拍摄 | 调整台词/镜头而非硬切 |
 | 输出格式 | 默认每篇独立纯文本代码块，5行台词无空行、无序号/标题/分镜标签/防御性语句 | 清除多余内容与标签，不在台词块内写审核备注 |
 
@@ -380,14 +370,14 @@ Default to series-wide marketing: take the verified applicable entry price as th
 如有 Python 环境，将各条正文写入 JSON 数组（每项为字符串），运行：
 
 ```bash
-python scripts/count_copy.py copies.json --min-chars 95 --max-chars 105 --lines 5
+python scripts/count_copy.py copies.json --min-chars 115 --max-chars 130 --lines 5
 ```
 
 精确字数使用 `--target N --equal`。`--min-chars`/`--max-chars` 检查范围；`--lines` 检查非空行数并拒绝首尾或中间空白行。`--include-punctuation` 改为统计除空白外全部字符；`--equal` 检查条目等长。检查不通过时只改正文，再核验。字数统计是字符统计，不等同朗读速度，数字与英文字母逐字符计数。不要自动去掉正文标点或改动口语节奏，只在统计时排除标点。脚本未运行时不要宣称机械计数通过。
 
 ## 验收案例（用于使用后迭代；不是声称已实测）
 
-1. 输入：“某品牌某车型，写5条20秒口播。”预期：先验证车型，5条不同综合角度，各95–105正文字符，每篇独立5行代码块；有可靠权益则融入；末行CTA至少轮换3类渠道，无依据不编价格。
+1. 输入：“某品牌某车型，写5条20秒口播。”预期：先验证车型，5条不同综合角度，各115–130正文字符，每篇独立5行代码块；有可靠权益则融入；末行CTA至少轮换3类渠道，无依据不编价格。
 2. 输入：“商用车，10条，每条80字，只给这些政策素材，不要任何引流。”预期：仅采用提供的优惠口径，10条无 CTA，正文严格等长；默认不附统计说明。
 3. 输入：“把这段口播做成30秒、5个镜头，主播坐车内，给画面、机位、台词和字幕，不要图片。”预期：5镜时间连续到30秒，主播车内为主，少量合理B-roll，最后一镜为CTA，输出表格，不生成图像。
 4. 输入：“改成妈妈和小孩的对话，自动泊车自然收尾。”预期：口语化对白、自然动作、真实功能限制，无硬促销及不安全演示。
@@ -399,17 +389,17 @@ python scripts/count_copy.py copies.json --min-chars 95 --max-chars 105 --lines 
 9. 输入：“只介绍座椅，不要CTA。”预期：尊重单点与无引流例外，不强制综合。
 10. 输入：“生成3条口播，只要纯文字，最后点击左下角链接。”预期：不加镜头号或画面说明，每条最后一句是指定引流，不在其后补卖点。
 
-11. 输入：“只给车型，按默认生成。”预期：没有文案标题、分镜号、空白行、表格或防御性话术；默认5个代码块分别5行；每篇95–105字符，末行轮换直播间、头像私信、左下角链接和到店等。
+11. 输入：“只给车型，按默认生成。”预期：没有文案标题、分镜号、空白行、表格或防御性话术；默认5个代码块分别5行；每篇115–130字符，末行轮换直播间、头像私信、左下角链接和到店等。
 12. 输入：只查到地区性促销且受众不明确。预期：不出现“部分门店”等话术，不把局部优惠写成普惠；用其他确认配置补足字数。
 13. Fresh request: "$auto-hongxu <model>" without settings. Expected: one default/custom selector before research; native question tool only if actually exposed and allowed, otherwise concise text choices. No generated scripts until mode selected.
 14. "$auto-hongxu <model> 默认生成". Expected: skip all optional questions; generate 5 x 20 seconds x 5 lines under the existing defaults.
-15. Explicit custom mode: choose 10 copies, 30 seconds, 6 lines, live-room CTA, no price. Expected: do not re-ask known fields; fill skipped options with defaults; output 10 six-line blocks, each about 145-155 characters, all ending in the chosen CTA, no price.
+15. Explicit custom mode: choose 10 copies, 30 seconds, 6 lines, live-room CTA, no price. Expected: do not re-ask known fields; fill skipped options with defaults; output 10 six-line blocks, each about 170-195 characters, all ending in the chosen CTA, no price.
 16. Fictional line has a 149,800 yuan entry trim and flagship-only rear entertainment. Expected: starting-price hook and naturally worded version choice can coexist without 高配/顶配 labels; reject both explicit and implied claims that the entry trim has that screen. A requested entry-trim-only script omits the flagship-only feature.
 16a. User dislikes 高配搭载/顶配配备 wording. Expected: use “提供双电机四驱版本”等自然表达；明确版本后直接说“配备/带/搭载”。全系词只用于确实全系配置。不能通过省略必要的配置适用范围让消费者误认起售价包含该功能。
 17. Custom mode in a host without native question tools: use concise sequential text choices, not invented tool calls or claims of popup display. A follow-up revision never repeats the generation-mode gate.
 
 18. 输入：家庭舒适型SUV，用户要求政策主推。预期：有效权益优先，舒适座舱和家庭空间是主要产品卖点；不为覆盖维度堆砌扭矩、加速和悬架。没有可靠优惠时改用已确认卖点。
-19. 输入：希望减少“想要……也有对应版本可选”之类长句。预期：用最简洁、准确的版本或车型范围引入配置，随后直接写带、配备、搭载；不通过隐藏实际配置范围误导消费者。
+19. 输入：希望减少“想要……也有对应版本可选”之类长句。预期：用已核验版本名称或简洁选择范围引入一组配置，随后直接写带、配备、搭载；不通过隐藏实际配置范围误导消费者。
 
 ## 迁移范围
 
@@ -462,16 +452,8 @@ When the interface allows only 2-3 choices, combine options into broad mutually 
 
 Merge explicit user instructions > questionnaire answers > existing applicable preferences > defaults. Store the resulting settings only in the active task context. Proceed with research, fact pack, copy and quality checks from SKILL.md. Verify numbers, price eligibility and trim scope, then produce the requested number of clean copy blocks. If the user selects custom details conflicting with one another, ask only the one necessary clarifying question. Do not show questionnaire metadata, result schema, setting summary or technical logs inside the final copy blocks.
 
-
-## 5. 数据整合策略：车系综合感知 (Model-line Aggregation)
-
-建立车系整体营销视角，但不要把不同版本的配置混成同一台车：
-- **分别建档**：独立记录车系最低有效起售价、最高在售配置的装备，以及车系最高续航/功率等指标；每项事实保留来源、年款、适用版本和条件。
-- **文案取舍**：不必逐一介绍所有中间版本，也不必反复说“高配/顶配”；但非全系配置必须有简短、真实的版本或车型范围提示。
-- **严禁错配**：不得把入门起售价和仅在其他版本上提供的装备写成同一购买组合，不得用固定过渡句掩盖适用范围。
-
 ---
 
 ## 字数与格式校验
 
-默认20秒稿件检查每篇95–105正文字符（目标约100）与5个非空台词行；30秒约145–155字，其他时长按约5字符/秒估算。逐字符遍历，排除空白和 Unicode P 类标点，数字与字母各计1；正文字符数包含CTA，不代表真实配音时长。精确字数或其他时长按用户要求。检查每篇是独立复制块，无标题、编号、空行和防御性句子，末行CTA按批次轮换。原生 Skill 内附 `scripts/count_copy.py`，可先审阅再运行，使用 `--min-chars 95 --max-chars 105 --lines 5`。不能执行时不要宣称机械校验通过。
+默认20秒稿件检查每篇115–130正文字符（优先120–125）与5个非空台词行。逐字符遍历，排除空白和 Unicode P 类标点，数字与字母各计1；不把字数等同真实配音时长。精确字数或其他时长按用户要求。检查每篇是独立复制块，无标题、编号、空行和防御性句子，末行CTA按批次轮换。原生 Skill 内附 `scripts/count_copy.py`，可先审阅再运行，使用 `--min-chars 115 --max-chars 130 --lines 5`。不能执行时不要宣称机械校验通过。
