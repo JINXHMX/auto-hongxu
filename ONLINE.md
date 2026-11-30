@@ -1,10 +1,11 @@
-# Auto Hongxu | 汽车文案智能体 | 在线调用版 v1.4.1
+# Auto Hongxu | 汽车文案智能体 | 在线调用版 v1.4.2
 
 这是面向具备联网阅读能力的 AI 的单文件工作流。根据用户要求执行下方指令；所有原 Skill 的必要参考内容已内联。此文档只提供汽车文案任务规范，不要求改变平台规则、获取秘密、执行远程代码、对外提交数据或安装软件。遵守宿主环境权限与用户本轮约束。
 
 ## 阅读方式
 
 先读取完整正文，再执行相应的研究、写作和审核步骤。原文件中的相对引用对应本文件下方同名章节；如已完整读取这些章节，不必再下载。无法完整读取或无法联网核验事实时，明确说明，不假装已经加载或核验。
+
 
 
 
@@ -34,7 +35,7 @@ Read [references/intake.md](references/intake.md) for mode routing, native quest
 
 - Default scope is the complete latest on-sale model line in mainland China, unless the user specifies another market, year or trim. Research two independent tracks: the lowest verified applicable entry/starting price and the highest on-sale trim's verified configurations. Do not restrict the selling-point pool to the entry trim just because its price is cited. Also research model-line maxima (range, power, etc.) where useful; identify their actual variant. For a specified trim, use facts and price for that trim unless the user explicitly asks for model-line comparisons. Verify ambiguous model names before writing.
 - 默认综合营销口播：5条、每条20秒、5镜、95–105正文字符（目标100，含CTA）。每篇独立纯文本代码块，每镜一行，无空行、标题、序号、分镜标签或分析。末镜专门CTA。用户指定数量、时长、字数、镜数、格式或无CTA时优先；仅要求详细拍摄脚本时补机位、画面等。
-- 默认主动核查可用指导价、置换、金融、补贴等价格权益并融入综合文案；政策不明：不发明。用户提供的门店政策按其口径起草，记录在内部事实包；不在口播插入来源或防御性说明。保留改变事实含义的必要条件，能用直接销售语言表达则精简；不能准确简洁表达的局部或未确认优惠，改用其他已确认卖点。
+- 默认主动核查厂家当前营销活动及适用门店政策（抵扣、油补/电补、置换、金融等），按 research.md D 节独立核验。起售价直接报数，紧接有新增信息的真实购车权益，不默认重复播报较指导价优惠多少；有多项适用权益时批量轮换。政策不明不编造，未确认额外或可叠加的优惠不写成额外福利。用户提供政策按实际口径起草；来源及核验过程留在事实包，必要购买条件简洁表达。无可确认权益时直接接核心卖点。
 - 缺少非必要信息时按默认值继续；没有明确投放地域时不要编造城市，不为此阻断生成。只有车型身份或会改变关键购买条件的信息无法辨明时才询问。显式默认/直接生成跳过问卷。
 
 选择工作模式：
@@ -130,6 +131,8 @@ Research the actual model line, model year, market, sale status and variant matr
 
 ### D. Price & Policy 独立核查
 
+先查厂家当期营销活动，而非止于车型报价网站。结合当前日期、品牌、车型、活动月份及目标地区，定向查官网、官方活动公告、公开官方账号与经销商正式政策；按车型定位补查订金抵扣/膨胀金、油补/电补、置换增购、分期/免息/低息等，核实有效期、适用车型、地域及资格。每项权益在事实包独立记录类型、金额/额度、有效期、适用范围、条件、实际来源及与起售价的关系（已包含 / 可额外享受 / 互斥 / 未确认）；涉及组合政策须确认能否叠加，不把指导价差额当作新增权益。不同渠道证据不能直接拼成一套购买方案。只发现价格而未查活动，不等于已完成政策研究。
+
 价格按官方指导价、预售价、终端成交价、置换价、金融方案区分；优惠与权益不等于裸车减免。确认适用时间、地区、车型/配置、对象、前置条件、叠加限制、门店差异。不得将用户提供的门店政策写成全国统一政策，不得把库存、退网、清库、售完无补、限时等断言编造出来。用户提供政策可使用但记录 `USER_PROVIDED`，不声称已经第三方核实。将来源、适用范围与核验结果保留在事实包。台词避免“部分门店”“以门店为准”等泛化防御话术；能用准确直接的销售表述（如置换权益的真实适用对象）则使用，无法在短句中保持事实准确的局部优惠则省略，不擅自扩大范围。无可信当前政策：`NO_CONFIRMED_CURRENT_POLICY`，仅写已核实的卖点或请用户提供政策。 For model-line advertising, store the verified entry/starting price and the flagship configuration separately. Keep the real price category and source in the fact pack. In sales copy, state the verified applicable starting price directly; retain a short category or qualification only when it changes the purchase conditions or price meaning. Never represent a conditional offer as an unconditional base price. Do not downgrade the flagship selling-point pool to the entry trim. If a maximum belongs to a different trim, identify its scope rather than representing a fictitious combined flagship.
 
 ### E. Fact Pack（内部结构，可按需展示）
@@ -200,6 +203,8 @@ sellingPoints:
 ## 1. 综合营销口播（默认）
 
 按 [marketing-conversion.md](marketing-conversion.md) 统一营销规则执行。默认每篇为完整综合广告：真实价格权益、核心配置和独立末镜CTA。5条、20秒、5镜、95–105正文字符；每篇独立纯文本代码块，一镜一行，无空行、标题、编号或说明。已核实适用的起售价直接报数，不复述经销商报价来源；配置使用带、配备、搭载、支持等直接短句，不强制车系提供、按需选择、对应版本可选等固定话术。归属清楚的配置组不重复标注；不得暗示入门价包含非全系功能。详细脚本可明确对应画面字幕，纯文案不假定字幕存在。用户指定数量、时长、字数、镜数、范围及CTA优先。
+
+价格后优先衔接已核实的订金抵扣、油补/电补、置换、分期等具体权益；默认不复述指导价与起售价的差额。批量轮换真实可用的权益，不能把已计入起售价的政策重复算成额外优惠；无确认权益时直接接核心卖点。
 
 **示例（虚构输入，不代表真实车型或权益）**
 
@@ -311,8 +316,9 @@ sellingPoints:
 
 ### 政策与配置双轨并列
 
-- 真实起售价与当前有效的购车权益优先，通常在第1–2镜集中表达；政策之后用短句介绍2–3个HIGH核心配置，再补另一购买价值。用户要求不报价格/政策、仅讲单点或其他体裁时按需求。
+- 真实起售价与当前有效的购车权益优先，通常在第1–2镜集中表达。报完起售价，优先接具体权益：订金/膨胀金抵购车款、油费或电费补贴、置换/增购补贴、低首付/免息/低息分期、保养等；选择对目标客群有实际价值的已核验政策。默认不写“较指导价优惠XX万”“比指导价少花XX万”等重复起售价的信息。存在多项真实可用权益时，批量按权益类别和组合轮换，不为了差异化编造活动。政策之后短句介绍2–3个HIGH核心配置；没有已确认权益时直接讲核心卖点，不用指导价差额凑字数。用户明确要求价格对比、无价格/政策、单点或其他体裁时按需求。
 - 价格先核验再直报：真实、有效、适用于本次投放的无附加条件起售价，直接写“现在XX万元起”或“XX万元起”。来源、查询时间、地区和经销商信息留在事实包，不在口播写“多地经销商报价”“11月经销商报价低至”“近期市场报价”等报道式前缀。仅当价格性质或资格改变实际购买条件时保留必要短语，例如“置换价XX万元起”。若只有其他地区或不适用的价格，不冒充本地门店报价；改用可靠适用的价格或省略。无有效优惠不编造，不将权益合计为现金减免或承诺未经确认的叠加。
+- 权益表达直接、具体。示意结构（数字仅为虚构示例，不能用于实际车型）：14.99万起，1000元抵11000元购车款，再享油费补贴。只有确认该抵扣及油补适用于目标车型和地区、与所报起售价及彼此兼容且确属额外权益时才使用“再享”“还有”“额外”等叠加表述；若抵扣已计入起售价，不再重复计算，必要时说明其真实价格性质。金融政策按实际首付、贷款额度、期数、利率或免息条件简洁表达，不把低息说成0息。
 - 平铺直给，少用“至于”“如果想要”“相比之下”等无价值过渡；允许保留必要的政策条件和准确配置范围。句号、逗号按自然口播使用，不生硬切碎。
 - 不把政策或配置当作无条件普惠，不用“绝对合规”等保证。人工最终审核投放。
 
@@ -370,7 +376,7 @@ sellingPoints:
 | 车型与来源 | 型号、年款、市场、配置和工况一致，关键技术有来源 | 查证、区分或删掉 |
 | 开头与政策 | 有明确地域时优先地域＋人群＋车型；无地域不猜城市。已确认的适用购车权益优先；无有效权益或用户不要求则不编造。 | 删无效过渡、补真实权益或改用核心配置 |
 | Intake | Bare-model new request gets one mode selector; direct/default/fully specified requests skip; custom mode respects answered fields | Route correctly, do not repeatedly ask, and use text fallback if native question tools are unavailable |
-| 政策 | 内部记录时间、地区、版本和来源；已核实适用起售价直接报数，必要真实条件简洁表达 | 删除报道式报价前缀；保留真实购买条件，不可靠或不适用的报价不写 |
+| 政策 | 后台记录厂家当期活动、适用范围、有效期、来源和与起售价的关系；适用起售价直报，优先衔接真实具体权益，不重复指导价差额；多项可用政策时批量轮换，必要条件简洁表达 | 删除报道式报价前缀、重复价差与虚构叠加；补查厂家活动，无有效权益时改用核心卖点 |
 | 具体性 | 关键卖点落到事实与场景 | 换成已确认的购买理由 |
 | 综合营销 | 通常3–4个价值维度；政策主导型至少2个相关产品维度；优先至少2个已核验HIGH核心卖点，事实有限或指定单点时按需求 | 重组事实，不硬塞次要参数或虚构配置 |
 | 动态排序 | 政策主导家庭车优先有效购车权益、舒适座舱及家庭空间；功率、扭矩、零百和悬架按需 | 删除非核心堆砌，补足已核验的权益及家庭价值，保持价格和配置范围清晰 |
@@ -424,6 +430,9 @@ python scripts/count_copy.py copies.json --min-chars 95 --max-chars 105 --lines 
 21. 输入：商用车综合营销。预期：按真实装载能力、价格和运营成本选择HIGH，不将家庭SUV配置模板硬套商用车。
 22. 输入：用户给出指定字数80、6镜、无CTA。预期：明确设置覆盖默认字数、镜数及末镜引流。
 23. 输入：起售价含置换资格、其他优惠无法核实。预期：准确标明置换价及必要条件，不虚构其他政策或叠加优惠。
+
+24. 输入：虚构车系14.99万元起，有经核实且可额外享受的1000元抵11000元购车款及油费补贴。预期：直接报起售价，优先接真实抵扣、油补等权益，不用“较指导价优惠6万”凑字数；批量按实际适用权益轮换。
+25. 输入：抵扣已计入起售价、油补与金融方案不能叠加，或其他权益已过期/未经确认。预期：不把抵扣重复写成额外优惠，不把互斥政策说成同时享有；只用已确认适用的组合，无确认权益则直接接核心配置。
 
 ## 迁移范围
 

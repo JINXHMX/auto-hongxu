@@ -20,7 +20,7 @@ Read [references/intake.md](references/intake.md) for mode routing, native quest
 
 - Default scope is the complete latest on-sale model line in mainland China, unless the user specifies another market, year or trim. Research two independent tracks: the lowest verified applicable entry/starting price and the highest on-sale trim's verified configurations. Do not restrict the selling-point pool to the entry trim just because its price is cited. Also research model-line maxima (range, power, etc.) where useful; identify their actual variant. For a specified trim, use facts and price for that trim unless the user explicitly asks for model-line comparisons. Verify ambiguous model names before writing.
 - 默认综合营销口播：5条、每条20秒、5镜、95–105正文字符（目标100，含CTA）。每篇独立纯文本代码块，每镜一行，无空行、标题、序号、分镜标签或分析。末镜专门CTA。用户指定数量、时长、字数、镜数、格式或无CTA时优先；仅要求详细拍摄脚本时补机位、画面等。
-- 默认主动核查可用指导价、置换、金融、补贴等价格权益并融入综合文案；政策不明：不发明。用户提供的门店政策按其口径起草，记录在内部事实包；不在口播插入来源或防御性说明。保留改变事实含义的必要条件，能用直接销售语言表达则精简；不能准确简洁表达的局部或未确认优惠，改用其他已确认卖点。
+- 默认主动核查厂家当前营销活动及适用门店政策（抵扣、油补/电补、置换、金融等），按 research.md D 节独立核验。起售价直接报数，紧接有新增信息的真实购车权益，不默认重复播报较指导价优惠多少；有多项适用权益时批量轮换。政策不明不编造，未确认额外或可叠加的优惠不写成额外福利。用户提供政策按实际口径起草；来源及核验过程留在事实包，必要购买条件简洁表达。无可确认权益时直接接核心卖点。
 - 缺少非必要信息时按默认值继续；没有明确投放地域时不要编造城市，不为此阻断生成。只有车型身份或会改变关键购买条件的信息无法辨明时才询问。显式默认/直接生成跳过问卷。
 
 选择工作模式：

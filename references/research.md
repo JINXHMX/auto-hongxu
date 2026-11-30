@@ -30,6 +30,8 @@ Research the actual model line, model year, market, sale status and variant matr
 
 ### D. Price & Policy 独立核查
 
+先查厂家当期营销活动，而非止于车型报价网站。结合当前日期、品牌、车型、活动月份及目标地区，定向查官网、官方活动公告、公开官方账号与经销商正式政策；按车型定位补查订金抵扣/膨胀金、油补/电补、置换增购、分期/免息/低息等，核实有效期、适用车型、地域及资格。每项权益在事实包独立记录类型、金额/额度、有效期、适用范围、条件、实际来源及与起售价的关系（已包含 / 可额外享受 / 互斥 / 未确认）；涉及组合政策须确认能否叠加，不把指导价差额当作新增权益。不同渠道证据不能直接拼成一套购买方案。只发现价格而未查活动，不等于已完成政策研究。
+
 价格按官方指导价、预售价、终端成交价、置换价、金融方案区分；优惠与权益不等于裸车减免。确认适用时间、地区、车型/配置、对象、前置条件、叠加限制、门店差异。不得将用户提供的门店政策写成全国统一政策，不得把库存、退网、清库、售完无补、限时等断言编造出来。用户提供政策可使用但记录 `USER_PROVIDED`，不声称已经第三方核实。将来源、适用范围与核验结果保留在事实包。台词避免“部分门店”“以门店为准”等泛化防御话术；能用准确直接的销售表述（如置换权益的真实适用对象）则使用，无法在短句中保持事实准确的局部优惠则省略，不擅自扩大范围。无可信当前政策：`NO_CONFIRMED_CURRENT_POLICY`，仅写已核实的卖点或请用户提供政策。 For model-line advertising, store the verified entry/starting price and the flagship configuration separately. Keep the real price category and source in the fact pack. In sales copy, state the verified applicable starting price directly; retain a short category or qualification only when it changes the purchase conditions or price meaning. Never represent a conditional offer as an unconditional base price. Do not downgrade the flagship selling-point pool to the entry trim. If a maximum belongs to a different trim, identify its scope rather than representing a fictitious combined flagship.
 
 ### E. Fact Pack（内部结构，可按需展示）
