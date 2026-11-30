@@ -5,7 +5,7 @@
 | 检查项 | 通过条件 | 不通过时处理 |
 |---|---|---|
 | 车型与来源 | 型号、年款、市场、配置和工况一致，关键技术有来源 | 查证、区分或删掉 |
-| 地域三要素与平铺校验 | 1. 检查第一句是否严格包含“地域+人群+车型”（如：在温州想买别克SUV的老板）。<br>2. 检查全篇是否残留了任何具体版本名称。<br>3. 检查全文是否混入了任何假设性或转折性的废话。 | 发现开头不符合三要素，或混入过渡连词，必须强制退回重写。 |
+| 政策强制曝光与平铺校验 | 1. 检查第一句是否严格包含“地域+人群+车型”。<br>2. **关键**：检查文案中是否遗漏了购车政策/优惠权益（如果输入数据中包含政策，全篇必须优先曝光，绝不能只讲配置）。<br>3. 检查全文是否混入了任何假设性/转折性过渡连词。 | 发现纯配置报菜名、遗漏重要促销政策，或混入过渡废话，必须强制退回重写。确保“起步价+政策”优先于配置出现。 |
 | Intake | Bare-model new request gets one mode selector; direct/default/fully specified requests skip; custom mode respects answered fields | Route correctly, do not repeatedly ask, and use text fallback if native question tools are unavailable |
 | 政策 | 内部记录时间、地区、版本和来源；口播直接且不扩大优惠范围 | 精简必要真实条件或换掉不可靠优惠，不写防御性套话 |
 | 具体性 | 关键卖点落到事实与场景 | 换成已确认的购买理由 |
