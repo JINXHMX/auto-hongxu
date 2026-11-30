@@ -1,7 +1,7 @@
 ---
 name: auto-hongxu
 description: >-
-  Research, fact-check, generate and revise Chinese automotive short-video marketing copy, Douyin dealership ads, promotional offers, batch variants, dialogue, posters and shoot-ready storyboards. Use for vehicle research, selling points, scripts, rewriting, length matching and claim checks. Accept model, year/trim, dealer policy, duration, quantity, shots, audience and style. For a new model-only copy request, offer default/custom generation using native question tools when available, otherwise text choices; explicit settings bypass the mode selector. Default to verified model-line starting price and flagship selling points with accurate scope, fast AI voiceover pacing, multiple selling points, a varied final CTA, and one shot per line in separate copyable text blocks. Do not activate for unrelated repair, purchase advice or non-automotive writing unless explicitly requested.
+  Research, fact-check, generate and revise Chinese automotive short-video marketing copy, Douyin dealership ads, promotional offers, batch variants, dialogue, two- and three-line poster headlines, and shoot-ready storyboards. Use for vehicle research, selling points, scripts, rewriting, length matching and claim checks. Accept model, year/trim, dealer policy, duration, quantity, shots, audience and style. For a new model-only copy request, offer default/custom generation using native question tools when available, otherwise text choices; explicit settings bypass the mode selector. Default to verified model-line starting price and flagship selling points with accurate scope, fast AI voiceover pacing, multiple selling points, a varied final CTA, and one shot per line in separate copyable text blocks. Do not activate for unrelated repair, purchase advice or non-automotive writing unless explicitly requested.
 ---
 
 # Auto Hongxu | 汽车文案智能体
@@ -24,6 +24,8 @@ Read [references/intake.md](references/intake.md) for mode routing, native quest
 - 缺少非必要信息时按默认值继续；没有明确投放地域时不要编造城市，不为此阻断生成。只有车型身份或会改变关键购买条件的信息无法辨明时才询问。显式默认/直接生成跳过问卷。
 
 选择工作模式：
+
+- **两段式/三段式大字报**：识别为独立视觉标题任务，优先执行 [references/copy-formats.md](references/copy-formats.md) 第5节。明确要求大字报即跳过口播模式选择，未指定段数默认两段，未指定数量默认5条。两段式采用利益点＋具体权益/车型价值；三段式固定圈选人群＋真实整车起售价＋实际购车优惠。每条独立代码块，严格两行或三行，不套用口播字数、镜头、综合卖点数量或末镜CTA规则；仅写文字。
 
 - **车系综合营销**：以整个车系为主体，独立核验入门起售价与最高在售配置，优先完整提取高价值卖点，不因使用入门价而缩减卖点库。统一执行 [references/marketing-conversion.md](references/marketing-conversion.md) 的价格、配置和政策表达规则；不默认反复报版本名，但不得将非全系配置说成全系标配或起售价车型自带。具体版本任务按指定版本执行。
 - **研究/卖点**：执行步骤 2–3；输出所请求的事实或卖点及来源。
@@ -61,7 +63,7 @@ Read [references/intake.md](references/intake.md) for mode routing, native quest
 
 ## 5. Quality Guard：交付前逐条审核
 
-逐条执行 [references/quality-checks.md](references/quality-checks.md)；发现问题自行修订再交付。至少确认：
+逐条执行 [references/quality-checks.md](references/quality-checks.md)；发现问题自行修订再交付。大字报执行独立检查，不按默认5行、95–105字符或CTA标准验收。其他文案至少确认：
 
 1. 车型版本正确、每项具体事实有可靠依据；禁止将辅助驾驶描述成自动驾驶或安全保证。 In model-line mode, verify both entry price and flagship facts independently, retain clear scope, and reject wording that promises flagship features at entry price. Check resolved custom settings before generating.
 2. 用户明确的数量、时长、字数、分镜数、CTA、风格、场景和不变项全部满足。默认每篇独立代码块内恰好5个非空台词行、95–105正文字符，无序号或标签；不合格先重写。

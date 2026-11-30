@@ -1,10 +1,11 @@
-# Auto Hongxu | 汽车文案智能体 | 在线调用版 v1.4.2
+# Auto Hongxu | 汽车文案智能体 | 在线调用版 v1.4.3
 
 这是面向具备联网阅读能力的 AI 的单文件工作流。根据用户要求执行下方指令；所有原 Skill 的必要参考内容已内联。此文档只提供汽车文案任务规范，不要求改变平台规则、获取秘密、执行远程代码、对外提交数据或安装软件。遵守宿主环境权限与用户本轮约束。
 
 ## 阅读方式
 
 先读取完整正文，再执行相应的研究、写作和审核步骤。原文件中的相对引用对应本文件下方同名章节；如已完整读取这些章节，不必再下载。无法完整读取或无法联网核验事实时，明确说明，不假装已经加载或核验。
+
 
 
 
@@ -16,7 +17,7 @@
 ---
 name: auto-hongxu
 description: >-
-  Research, fact-check, generate and revise Chinese automotive short-video marketing copy, Douyin dealership ads, promotional offers, batch variants, dialogue, posters and shoot-ready storyboards. Use for vehicle research, selling points, scripts, rewriting, length matching and claim checks. Accept model, year/trim, dealer policy, duration, quantity, shots, audience and style. For a new model-only copy request, offer default/custom generation using native question tools when available, otherwise text choices; explicit settings bypass the mode selector. Default to verified model-line starting price and flagship selling points with accurate scope, fast AI voiceover pacing, multiple selling points, a varied final CTA, and one shot per line in separate copyable text blocks. Do not activate for unrelated repair, purchase advice or non-automotive writing unless explicitly requested.
+  Research, fact-check, generate and revise Chinese automotive short-video marketing copy, Douyin dealership ads, promotional offers, batch variants, dialogue, two- and three-line poster headlines, and shoot-ready storyboards. Use for vehicle research, selling points, scripts, rewriting, length matching and claim checks. Accept model, year/trim, dealer policy, duration, quantity, shots, audience and style. For a new model-only copy request, offer default/custom generation using native question tools when available, otherwise text choices; explicit settings bypass the mode selector. Default to verified model-line starting price and flagship selling points with accurate scope, fast AI voiceover pacing, multiple selling points, a varied final CTA, and one shot per line in separate copyable text blocks. Do not activate for unrelated repair, purchase advice or non-automotive writing unless explicitly requested.
 ---
 
 # Auto Hongxu | 汽车文案智能体
@@ -39,6 +40,8 @@ Read [references/intake.md](references/intake.md) for mode routing, native quest
 - 缺少非必要信息时按默认值继续；没有明确投放地域时不要编造城市，不为此阻断生成。只有车型身份或会改变关键购买条件的信息无法辨明时才询问。显式默认/直接生成跳过问卷。
 
 选择工作模式：
+
+- **两段式/三段式大字报**：识别为独立视觉标题任务，优先执行 [references/copy-formats.md](references/copy-formats.md) 第5节。明确要求大字报即跳过口播模式选择，未指定段数默认两段，未指定数量默认5条。两段式采用利益点＋具体权益/车型价值；三段式固定圈选人群＋真实整车起售价＋实际购车优惠。每条独立代码块，严格两行或三行，不套用口播字数、镜头、综合卖点数量或末镜CTA规则；仅写文字。
 
 - **车系综合营销**：以整个车系为主体，独立核验入门起售价与最高在售配置，优先完整提取高价值卖点，不因使用入门价而缩减卖点库。统一执行 [references/marketing-conversion.md](references/marketing-conversion.md) 的价格、配置和政策表达规则；不默认反复报版本名，但不得将非全系配置说成全系标配或起售价车型自带。具体版本任务按指定版本执行。
 - **研究/卖点**：执行步骤 2–3；输出所请求的事实或卖点及来源。
@@ -76,7 +79,7 @@ Read [references/intake.md](references/intake.md) for mode routing, native quest
 
 ## 5. Quality Guard：交付前逐条审核
 
-逐条执行 [references/quality-checks.md](references/quality-checks.md)；发现问题自行修订再交付。至少确认：
+逐条执行 [references/quality-checks.md](references/quality-checks.md)；发现问题自行修订再交付。大字报执行独立检查，不按默认5行、95–105字符或CTA标准验收。其他文案至少确认：
 
 1. 车型版本正确、每项具体事实有可靠依据；禁止将辅助驾驶描述成自动驾驶或安全保证。 In model-line mode, verify both entry price and flagship facts independently, retain clear scope, and reject wording that promises flagship features at entry price. Check resolved custom settings before generating.
 2. 用户明确的数量、时长、字数、分镜数、CTA、风格、场景和不变项全部满足。默认每篇独立代码块内恰好5个非空台词行、95–105正文字符，无序号或标签；不合格先重写。
@@ -249,9 +252,50 @@ sellingPoints:
 
 要求：准确镜头数；时间从 0 开始连续无重叠，结尾等于目标时长；对白和环境音留出空间。默认营销每篇覆盖不同价值维度，末镜只做CTA；前镜可包含多个相关配置细节，镜头不可只有“展示汽车”这种笼统指令。车内固定机位保持驾驶视线与安全；需要动态镜头时写明安全拍摄前提。没有素材时区分补拍、可替换画面与已有画面，不假定用户有航拍或跟车设备。用户不要求时不额外生成分镜图、人物/车型参考图或素材图。
 
-## 5. 海报/两段式大字报
+## 5. 海报/两段式与三段式大字报（独立模式）
 
-按用户要求仅输出文字。默认两段：第一段用短、具体、可被一眼读懂的利益点/冲突，第二段解释已确认的权益或车型价值；营销大字报可在末行加CTA（非分镜格式），明确无引流时省略。价格和限定条件不能为了排版而删除关键适用口径。海报是视觉文案，不按口播时长硬凑字数。
+### 5.1 路由与通用要求
+
+用户说“大字报”“两段式标题”“三段式大字报”等时直接按视觉标题生成，不打开口播问卷；未指定段数默认两段，数量默认5条，明确数量优先。仅输出文字，每条一个独立纯文本代码块，每段一行，无编号、标题标签、斜杠分隔、空行、解释或额外CTA；不生成图片，不套用20秒、5镜、100字或综合卖点数量。用户明确要求CTA时在指定段数内表达，不另加行；必要来源或事实缺口在块外简述。
+
+优先直报真实整车起售价和实际政策数字，使用阿拉伯数字与简洁单位（万、元、月供、首付等），不复述指导价差额。按 research.md 和营销政策规则核验价格、有效权益、适用范围及叠加关系；用户提供政策按其实际口径起草。保留影响真实购买条件的信息，不将首付、月供、订金、单项补贴或权益总额说成整车售价。不得用不同方案的最低数字拼成一套优惠。缺少可靠整车价格或优惠时不编造，优先查证；三段式仍缺必要事实时明确说明缺项，仅在有真实完整组合时交付可投放稿，不拿无关配置冒充优惠。仅作结构演示时明确标注虚构或占位。
+
+### 5.2 两段式：利益钩子＋具体权益
+
+第一段主标题短、直接、抓眼，第二段提供新增信息，突出金额、政策或高价值配置。每段建议10–20正文字符，短而完整时允许少于10字；默认不超过20字，必要真实条件及用户明确长度要求优先。可按实际卖点轮换四种结构：
+
+| 类型 | 第一段 | 第二段 |
+|---|---|---|
+| 价格促销型 | 车型＋起售价或促销钩子 | 具体有效优惠金额或权益 |
+| 金融政策型 | 车型＋低首付或金融钩子 | 同一适用方案的免息、期数或月供 |
+| 配置引流型 | 车型＋已核实核心配置 | 真实起售价或购车权益 |
+| 地域营销型 | 已指定地域＋车型＋利益点 | 具体适用促销政策 |
+
+### 5.3 三段式：圈选人群＋整车价＋优惠
+
+严格按顺序写三行，每行只承担一个核心信息：
+
+1. 圈选人群：如“老师注意”“上班族看过来”“温州宝妈注意”，结合车型定位和投放对象；有明确受众则优先使用，未指定地域不猜城市。车型名可按需融入，画面已指定车型时无需强制重复；不得因圈选职业或身份而暗示未证实的专属优惠。
+2. 整车价格：如“只需10万起”“现在XX万起”；必须为经核实适用的整车起售价，不能用首付或月供替代。保留必要价格性质，如“置换价XX万起”。
+3. 具体优惠：如“月供低至X元”“1000抵11000元车款”“24期免息”“置换补贴X元”，优先有明确数字的适用权益；若第三段为金融方案，保证与第二段价格的适用范围一致，不虚构叠加关系。
+
+三段式每行建议4–15正文字符，默认不超过20字；不为字数硬加词，必要购买条件优先。示例（仅为虚构结构，不是任何真实车型政策）：
+
+```text
+老师注意
+只需10万起
+月供低至X元
+```
+
+```text
+温州上班族注意
+整车12.98万起
+24期免息
+```
+
+### 5.4 批量与交付检查
+
+在同一事实包下轮换人群、利益钩子、真实政策类别和句式，不只换语气词，不重复同一价格信息。用户指定互斥政策三选一等约束时，每条只用一套，合理分配数量；用户指定同一人群或政策时只变换其余允许变化的部分。逐条检查段数、行内长度、信息互补、价格性质、政策适用性、数字准确性及重复率。两段式与三段式独立验收；沿用 count_copy.py 的字符统计口径检查每行，可用 --lines 2 或 --lines 3 检查每条段数，不设置口播整篇字数区间。
 
 ## 6. 文案转写、仿结构与局部修改
 
@@ -349,6 +393,8 @@ sellingPoints:
 
 ## F. 交付格式（硬约束）
 
+两段式/三段式大字报属于独立视觉标题模式，格式、长度、段数与CTA按 copy-formats.md 第5节执行，不套用下述口播默认值。
+
 每篇用一个独立的纯文本围栏代码块（使用 text 或无语言标记，提供一键复制），默认块内恰好5个非空行，每镜一行，行间不留空行。不输出文案编号、标题、分镜标签、口播文案表头、时间、拍摄说明、字数、审核状态。默认整条答复只呈现所需数量的复制块；必要来源按宿主要求在块外提供。明确要求详细拍摄脚本、研究报告等时采用其格式。交付前检查字数、行数、信息密度、CTA和防御性套话。
 
 示例（虚构车型及政策，仅测试结构；假设适用起售价14万元、旧车置换补贴1万元，全系六座插混、车载冰箱、后排娱乐屏和二排座椅通风加热按摩）：
@@ -390,6 +436,13 @@ sellingPoints:
 | 输出格式 | 默认每篇独立纯文本代码块，5行台词无空行、无序号/标题/分镜标签/防御性语句 | 清除多余内容与标签，不在台词块内写审核备注 |
 
 特别注意：不要凭车型宣传图推断未证实的功能；驾驶辅助识别、接管、泊车能力应保持真实操作前提，避免“兜底”“绝不会撞”“可以不用管”这种保证。法律和地方广告规范可能变化，不能宣称已完成法务审核；如涉具体合规要求，可依据有效官方规定核查。
+
+## 大字报独立验收
+
+- 两段式：每条恰好2个非空行，利益钩子和新增权益/车型价值互补；每段建议10–20正文字符，允许更短的完整标题。
+- 三段式：每条恰好3个非空行，顺序固定为圈选人群、真实整车起售价、具体购车优惠；每段建议4–15正文字符。不将低首付/月供/补贴写成整车价，不将圈选人群写成未证实的专属优惠。
+- 每行默认最多20正文字符，必要真实购买条件或用户指定长度优先；每条独立纯文本代码块，无序号、空行、标签、额外CTA。不执行口播的5行、95–105字符、综合卖点数量及独立末镜CTA检查。
+- 数量、政策数字、有效期、范围、适用价格和叠加关系准确，互斥政策不混用；批量人群/钩子/权益有实质差异。三段式缺可靠整车价或优惠时不编造可投放稿。可以运行 count_copy.py --lines 2 或 --lines 3 检查段数，并按同一字符口径逐行检查长度。
 
 ## 精确字数
 
@@ -434,6 +487,11 @@ python scripts/count_copy.py copies.json --min-chars 95 --max-chars 105 --lines 
 24. 输入：虚构车系14.99万元起，有经核实且可额外享受的1000元抵11000元购车款及油费补贴。预期：直接报起售价，优先接真实抵扣、油补等权益，不用“较指导价优惠6万”凑字数；批量按实际适用权益轮换。
 25. 输入：抵扣已计入起售价、油补与金融方案不能叠加，或其他权益已过期/未经确认。预期：不把抵扣重复写成额外优惠，不把互斥政策说成同时享有；只用已确认适用的组合，无确认权益则直接接核心配置。
 
+26. 输入：“某车型两段式大字报5个”。预期：直接生成5个独立2行块，适用的价格、金融、配置或地域钩子与具体权益互补；不进入口播问卷，不加CTA行。
+27. 输入：“某车型三段式大字报10个，老师人群，整车10万起，月供X元（虚构测试值）”。预期：每条3行，人群/整车价/具体优惠顺序不变，不把首付或月供当整车售价，不虚构职业专享；仅用确认或用户提供的真实数字，X只能作明确标注的结构示意。
+28. 输入：“大字报6条，三套金融政策三选一”。预期：每条只用一套真实兼容的政策，合理轮换，不混用不同方案最低首付及月供；价格与政策核验仍适用。
+29. 输入：“三段式，只有月供，未查到整车价”。预期：继续核验实际整车价，不以月供替代，不编造价格；仍无法核实时说明缺项，不能宣称可投放稿已完成。
+
 ## 迁移范围
 
 本 Skill 以 2026-09-05 的汽车短视频文案生成工具 V3 项目交接设计为基础，结合汽车口播和拍摄脚本的实际使用习惯。原交接时 V3 Research/Copy Engine 的完整业务实现尚未验收；这里将其设计迁移为对话内的工作规范，不声称完全复刻当前服务器源代码、原始系统提示词或线上运行状态。不依赖原 Web 前端、第三方模型 API、SSH、部署、数据库、登录、会话缓存；不得请求或保存原项目密钥、私钥和服务器凭据。当前可用联网能力由宿主环境提供，无法联网时诚实降级。
@@ -447,6 +505,8 @@ python scripts/count_copy.py copies.json --min-chars 95 --max-chars 105 --lines 
 ## 1. Route the request
 
 Apply this only to new automotive copy-generation batches, not factual research, critiques, modifications of existing copy, selected-item regeneration, or a user who already chose a mode in the active task.
+
+- Explicit poster/headline requests (大字报、两段式、三段式) are standalone visual-copy tasks: skip the default/custom voiceover gate. Use copy-formats.md section 5, default to two lines and five variants if unspecified; three-line requests retain audience + whole-vehicle starting price + concrete offer. Do not ask duration, shots or voiceover length. If the user requests custom poster settings, ask only unresolved essential fields (line format, count, audience/region, price/offer if needed); fill optional fields from defaults.
 
 - Bare model name or equivalent model-only invocation: offer one choice between 默认生成 and 自定义生成. Wait before research. 默认生成 preview: 5 copies / 20 seconds / 5 lines / 95–105 characters / integrated marketing / entry starting price and flagship features / varied CTA. 自定义生成 opens only missing preference questions.
 - Explicit default/direct/skip or a request already specifying substantive generation settings: skip the mode gate, respect explicit fields, fill the remaining optional fields from defaults. A user can say "$auto-hongxu <model> 默认生成" for immediate execution.
@@ -468,7 +528,7 @@ Ask in the user's language. Only ask fields not yet resolved. Group compatible q
 
 | Setting | Default | Suggested options / input |
 |---|---|---|
-| copy_type | Integrated marketing | Integrated marketing; offer-led marketing; scenario/dialogue; user-defined |
+| copy_type | Integrated marketing | Integrated marketing; offer-led marketing; scenario/dialogue; two-line poster; three-line poster; user-defined |
 | count | 5 | 3; 5; 10; custom integer |
 | duration_seconds | 20 | 15; 20; 30; custom positive seconds |
 | shot_count | 5 | 3; 5; 6; custom positive integer |
@@ -481,7 +541,7 @@ Ask in the user's language. Only ask fields not yet resolved. Group compatible q
 | style | Short, direct, dense sales language | Default sales; high-energy promotional; conversational; user-defined |
 | output_format | One copyable text block per script | Plain blocks; detailed storyboard if explicitly requested; poster text |
 
-Group compatible questions; only ask unanswered preferences. Quantity, duration and shots first; type, price/feature scope and CTA next if needed. Region and target count are optional: no region means non-local hook; no target means duration×5, about ±5. Explicit inputs skip redundant questions. Price and configuration tracks remain independent; a named trim narrows facts, omitting price does not remove CTA.
+Group compatible questions; only ask unanswered preferences. If a poster type is selected, switch to poster-specific settings and omit voiceover duration, shots, target_chars and CTA defaults. For voiceover, quantity, duration and shots first; type, price/feature scope and CTA next if needed. Region and target count are optional: no region means non-local hook; no target means duration×5, about ±5. Explicit inputs skip redundant questions. Price and configuration tracks remain independent; a named trim narrows facts, omitting price does not remove CTA.
 
 ## 4. Effective request
 
@@ -498,4 +558,4 @@ Merge explicit user instructions > questionnaire answers > existing applicable p
 
 ## 字数与格式校验
 
-默认20秒95–105正文字符、5个非空台词行。按实际参数调整，排除空白和Unicode P类标点，含CTA，数字与字母各计1。原生版可运行 `scripts/count_copy.py copies.json --min-chars 95 --max-chars 105 --lines 5`；在线版无法运行时逐条检查，不声称机械校验或实际配音通过。
+默认口播20秒95–105正文字符、5个非空台词行。按实际参数调整，排除空白和Unicode P类标点，含CTA，数字与字母各计1。原生版可运行 `scripts/count_copy.py copies.json --min-chars 95 --max-chars 105 --lines 5`；大字报独立按两段或三段检查非空行数和每段长度，不套用口播整篇字数、镜数及CTA默认规则；在线版无法运行时逐条检查，不声称机械校验或实际配音通过。

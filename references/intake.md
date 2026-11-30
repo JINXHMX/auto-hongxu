@@ -4,6 +4,8 @@
 
 Apply this only to new automotive copy-generation batches, not factual research, critiques, modifications of existing copy, selected-item regeneration, or a user who already chose a mode in the active task.
 
+- Explicit poster/headline requests (大字报、两段式、三段式) are standalone visual-copy tasks: skip the default/custom voiceover gate. Use copy-formats.md section 5, default to two lines and five variants if unspecified; three-line requests retain audience + whole-vehicle starting price + concrete offer. Do not ask duration, shots or voiceover length. If the user requests custom poster settings, ask only unresolved essential fields (line format, count, audience/region, price/offer if needed); fill optional fields from defaults.
+
 - Bare model name or equivalent model-only invocation: offer one choice between 默认生成 and 自定义生成. Wait before research. 默认生成 preview: 5 copies / 20 seconds / 5 lines / 95–105 characters / integrated marketing / entry starting price and flagship features / varied CTA. 自定义生成 opens only missing preference questions.
 - Explicit default/direct/skip or a request already specifying substantive generation settings: skip the mode gate, respect explicit fields, fill the remaining optional fields from defaults. A user can say "$auto-hongxu <model> 默认生成" for immediate execution.
 - Explicit custom mode or a request for a questionnaire: skip the first selector and ask only unanswered settings. If custom settings are already complete, proceed directly.
@@ -24,7 +26,7 @@ Ask in the user's language. Only ask fields not yet resolved. Group compatible q
 
 | Setting | Default | Suggested options / input |
 |---|---|---|
-| copy_type | Integrated marketing | Integrated marketing; offer-led marketing; scenario/dialogue; user-defined |
+| copy_type | Integrated marketing | Integrated marketing; offer-led marketing; scenario/dialogue; two-line poster; three-line poster; user-defined |
 | count | 5 | 3; 5; 10; custom integer |
 | duration_seconds | 20 | 15; 20; 30; custom positive seconds |
 | shot_count | 5 | 3; 5; 6; custom positive integer |
@@ -37,7 +39,7 @@ Ask in the user's language. Only ask fields not yet resolved. Group compatible q
 | style | Short, direct, dense sales language | Default sales; high-energy promotional; conversational; user-defined |
 | output_format | One copyable text block per script | Plain blocks; detailed storyboard if explicitly requested; poster text |
 
-Group compatible questions; only ask unanswered preferences. Quantity, duration and shots first; type, price/feature scope and CTA next if needed. Region and target count are optional: no region means non-local hook; no target means duration×5, about ±5. Explicit inputs skip redundant questions. Price and configuration tracks remain independent; a named trim narrows facts, omitting price does not remove CTA.
+Group compatible questions; only ask unanswered preferences. If a poster type is selected, switch to poster-specific settings and omit voiceover duration, shots, target_chars and CTA defaults. For voiceover, quantity, duration and shots first; type, price/feature scope and CTA next if needed. Region and target count are optional: no region means non-local hook; no target means duration×5, about ±5. Explicit inputs skip redundant questions. Price and configuration tracks remain independent; a named trim narrows facts, omitting price does not remove CTA.
 
 ## 4. Effective request
 
