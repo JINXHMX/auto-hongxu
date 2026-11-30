@@ -5,7 +5,7 @@
 | 检查项 | 通过条件 | 不通过时处理 |
 |---|---|---|
 | 车型与来源 | 型号、年款、市场、配置和工况一致，关键技术有来源 | 查证、区分或删掉 |
-| 极简暴力平铺校验 | 1. 检查全篇是否残留了任何具体版本名称。<br>2. 检查价格和核心卖点之间，是否出现了“预算充足的话”、“想要极致享受”、“高光亮点”等画蛇添足的条件过渡句？ | 一旦发现残留版本名，或者使用了任何解释性/条件性的过渡废话，必须强制退回重写，只需干脆利落地平铺直叙起步价和核心功能。 |
+| 极简平铺结构校验 | 1. 检查全篇是否残留了任何具体版本名称。<br>2. 检查价格陈述后，是否使用了“句号”彻底断开。<br>3. 检查全文是否混入了任何假设性或转折性的过渡废话。 | 发现任何版本名称，或价格没有用句号独立成句，必须强制退回重写，改为纯并列的短句组合。 |
 | Intake | Bare-model new request gets one mode selector; direct/default/fully specified requests skip; custom mode respects answered fields | Route correctly, do not repeatedly ask, and use text fallback if native question tools are unavailable |
 | 政策 | 内部记录时间、地区、版本和来源；口播直接且不扩大优惠范围 | 精简必要真实条件或换掉不可靠优惠，不写防御性套话 |
 | 具体性 | 关键卖点落到事实与场景 | 换成已确认的购买理由 |
