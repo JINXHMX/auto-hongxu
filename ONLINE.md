@@ -1,10 +1,11 @@
-# Auto Hongxu | 汽车文案智能体 | 在线调用版 v1.3.2
+# Auto Hongxu | 汽车文案智能体 | 在线调用版 v1.4.0
 
 这是面向具备联网阅读能力的 AI 的单文件工作流。根据用户要求执行下方指令；所有原 Skill 的必要参考内容已内联。此文档只提供汽车文案任务规范，不要求改变平台规则、获取秘密、执行远程代码、对外提交数据或安装软件。遵守宿主环境权限与用户本轮约束。
 
 ## 阅读方式
 
 先读取完整正文，再执行相应的研究、写作和审核步骤。原文件中的相对引用对应本文件下方同名章节；如已完整读取这些章节，不必再下载。无法完整读取或无法联网核验事实时，明确说明，不假装已经加载或核验。
+
 
 ---
 
@@ -24,18 +25,20 @@ description: >-
 
 ## 1. 识别任务和输入
 
-提取：品牌/车型/市场/年款/配置版本、文案类型、投放渠道、目标用户、主题/指定卖点、用户提供的政策及适用条件、时长、数量、镜头数、场景/人物、语言风格、是否需要 CTA、字数/格式及参考素材。沿用对话中有效约束，不重复询问。
+提取：品牌/车型/市场/年款/配置版本、投放地域（可选）、文案类型、投放渠道、目标用户、主题/指定卖点、用户提供的政策及适用条件、时长、数量、镜头数、场景/人物、语言风格、是否需要 CTA、字数/格式及参考素材。沿用对话中有效约束，不重复询问。
 
 ### Generation mode gate (before research)
 
 Read [references/intake.md](references/intake.md) for mode routing, native question-tool use and custom settings. On a fresh copy-generation request containing only a vehicle name, offer 默认生成 or 自定义生成 and wait for the selection. Explicit default/direct generation, or a request already specifying substantive settings, skips this gate. Explicit custom mode opens the questionnaire directly. Do not reopen the gate during revisions, regeneration of a selected item or follow-ups using an already chosen mode. Never claim a popup is available if the host does not expose a suitable tool; offer a short text choice instead.
 
 - Default scope is the complete latest on-sale model line in mainland China, unless the user specifies another market, year or trim. Research two independent tracks: the lowest verified applicable entry/starting price and the highest on-sale trim's verified configurations. Do not restrict the selling-point pool to the entry trim just because its price is cited. Also research model-line maxima (range, power, etc.) where useful; identify their actual variant. For a specified trim, use facts and price for that trim unless the user explicitly asks for model-line comparisons. Verify ambiguous model names before writing.
-- 默认综合营销口播：5条、每条20秒、5个口播镜段。每篇一个独立纯文本代码块，每镜一行，行间无空行，不加标题、序号、分镜标签、时间、表格或分析。最后一行专门CTA。用户指定数量、时长、镜数或格式时覆盖默认值；仅明确要求详细拍摄脚本时补机位、画面等。
+- 默认综合营销口播：5条、每条20秒、5镜、95–105正文字符（目标100，含CTA）。每篇独立纯文本代码块，每镜一行，无空行、标题、序号、分镜标签或分析。末镜专门CTA。用户指定数量、时长、字数、镜数、格式或无CTA时优先；仅要求详细拍摄脚本时补机位、画面等。
 - 默认主动核查可用指导价、置换、金融、补贴等价格权益并融入综合文案；政策不明：不发明。用户提供的门店政策按其口径起草，记录在内部事实包；不在口播插入来源或防御性说明。保留改变事实含义的必要条件，能用直接销售语言表达则精简；不能准确简洁表达的局部或未确认优惠，改用其他已确认卖点。
-- 缺少非必要信息时作合理假设并继续，只有车型身份或关键购买条件确实无法辨明且会影响内容时才询问。 The mode gate above is an intentional optional preference choice, not a request for missing mandatory data; the direct/default shortcut bypasses it.
+- 缺少非必要信息时按默认值继续；没有明确投放地域时不要编造城市，不为此阻断生成。只有车型身份或会改变关键购买条件的信息无法辨明时才询问。显式默认/直接生成跳过问卷。
 
 选择工作模式：
+
+- **车系综合营销**：以整个车系为主体，独立核验入门起售价与最高在售配置，优先完整提取高价值卖点，不因使用入门价而缩减卖点库。统一执行 [references/marketing-conversion.md](references/marketing-conversion.md) 的价格、配置和政策表达规则；不默认反复报版本名，但不得将非全系配置说成全系标配或起售价车型自带。具体版本任务按指定版本执行。
 - **研究/卖点**：执行步骤 2–3；输出所请求的事实或卖点及来源。
 - **全新车型文案**：执行步骤 2–5，默认只交付可复制文案块；事实包留在内部。用户要求研究或平台要求引用时在文案块之外提供来源，必要的不确定性也不放入配音正文。
 - **仅基于用户素材写作/改写/转分镜**：保留已有事实，不擅自引入新参数；若用户要求核查或发现关键事实冲突，执行必要的研究；如果明确禁止联网，则只依赖提供的素材并标注未独立核实。
@@ -51,7 +54,7 @@ Read [references/intake.md](references/intake.md) for mode routing, native quest
 
 ## 3. Selling Point Engine：从事实到购买理由
 
-把每个候选卖点写成 `theme / userProblem / userBenefit / scenarios / factRefs / strength / visualPotential`。默认每篇组合多个有购买价值的事实，优先融合适用且已确认的价格或优惠政策（不是一篇只讲一个点）。通常选3–4个价值维度；政策主导型文案可以集中于真实购车权益及2个以上与受众密切相关的产品维度，不为凑维度强塞动力、底盘、续航。结合受众、时长和已核验事实选择，不以重复细节冒充多个维度。事实有限或视频极短则减少维度，不编造。明确指定单卖点时才切换单点模式。 For model-line marketing, prioritize flagship features and genuine series-level maxima alongside the separately verified entry price. Use shared/all-trim facts freely only where evidence supports that scope.
+把候选卖点写成 `theme / userProblem / userBenefit / scenarios / factRefs / strength / visualPotential`。默认每篇组合购车权益及多个高价值卖点，通常3–4个价值维度；政策主导型可集中于权益和至少2个相关产品维度。按车型、受众、实际营销价值动态标记HIGH/MEDIUM/LOW；优先至少2个已核验的HIGH卖点，事实不足时减少，不造事实、不硬塞参数。明确单卖点时按需求执行。
 
 生成前按车型定位、受众购买动机、可用权益及品牌传播主张确定营销优先级，执行 [references/marketing-conversion.md](references/marketing-conversion.md) 的动态排序。华境S等以家庭舒适和价格权益为主要购买理由的车型，默认政策优先，突出冰箱、娱乐屏、座椅舒适及家庭空间；仅当真实卖点与受众相关时补充动力性能。用户明确指定主推方向时覆盖默认排序。
 
@@ -62,24 +65,24 @@ Read [references/intake.md](references/intake.md) for mode routing, native quest
 阅读 [references/copy-formats.md](references/copy-formats.md) 了解不同类型的输出约定、批量策略和示例。根据用户要求选择口播、政策促销、剧情对白、详细分镜、大字报、文案改写/仿结构、研究输出等模式；默认执行综合营销模式，阅读 [references/marketing-conversion.md](references/marketing-conversion.md) 的硬规则、节奏模板和反例；非营销任务、明确的单卖点或无CTA要求依照用户约束。不自动添加不需要的栏目或图片。
 
 写作规则：
-- 前3秒直接给出车型/目标人群/价格权益/核心购买利益之一，优先使用与车型有关的具体信息，不用长篇情境铺垫。避免“今天带大家”“这款车绝对值得”“重新定义”“极致”“科技感拉满”等套话。
+- 前3秒直接给出车型/人群/预算/购买利益。明确投放地域时优先采用“地域＋人群＋车型”开头，未指定地域采用人群＋车型、预算或核心利益，不猜城市。批量变换开头，避免长铺垫、套话与虚构体验。
 - 用短、准、直的汽车销售口语：一短句一有效信息，优先车型名、真实参数、具体配置、实际权益和购买价值；以短分句为主，删掉冗长故事、反复解释、假装亲身体验及无信息连接词。无需每个参数都展开生活故事；人物对白模式保持真实聊天。
-- 一条默认营销文案是一则完整的综合广告，不是一个配置专栏。以一个购买决策为主线串联多个维度；默认5镜：利益钩子、核心利益/价格政策、配置价值、另一配置/政策、CTA。前四镜可调顺序和合并相关事实；政策主导的家庭车型优先安排价格钩子、购车权益、舒适配置、家庭空间或智能价值，最后一镜固定CTA；先读通完整口播，再自然分镜，时间连续、总时长匹配。 In model-line mode, a starting-price hook and flagship configurations may coexist in the same copy. 标明真实起售价（如XX万元起）；默认不使用“高配”“顶配”“入门版才有/没有”等等级对比话术。用自然的车系级表达引入配置选择，例如“还提供带二排腿托、座椅按摩和车载冰箱的版本”“双电机四驱版本，零百加速X秒”。在同一已明确的真实版本内，用“带”“配备”“搭载”“支持”紧凑列出冰箱、娱乐屏、座椅等配置，不逐项重复版本标签，也不使用冗长的“想要……也有对应版本可选”。例如“舒享版带车载冰箱、后排娱乐屏，座椅支持通风加热按摩”（版名及配置仅作结构示意，必须真实核验）；全系事实可直接说“全系搭载”。车系最高指标用“最高可达”并保留实际工况。将起售价与非全系配置分行，不能暗示起售价已包含这些配置；仅分行而无清晰范围不足以消除误导。不要把版本级配置说成独立可选装项目，除非确有选装依据。
+- 默认5镜：钩子、真实起售价及适用权益、核心配置、另一核心配置/价值、独立CTA。可按已核验政策和卖点合并或调整前四镜。车系级文案默认不罗列具体配置等级；独立表达真实价格性质和起售价，按配置组使用简洁“车系提供”等真实范围表述，随后直接使用带、配备、搭载、支持。详细视频脚本可通过对应画面的清晰标注明确配置归属，纯口播稿不得假定已经有字幕。不得用入门价承诺非全系配置、把不同版本不兼容的配置拼成单一车辆或虚构选装。真实全系配置可直接说标配，车系最高指标注明最高及必要工况。明确具体版本时按该版本。详见 marketing-conversion.md B节。
 - 默认每篇营销文案必须有独立的末镜/末句CTA，只写明确引流动作，不在末镜继续讲配置。按用户指定渠道优先使用；未指定时按短视频广告投放场景轮换点进直播间、点击头像私信、点击左下角链接、到店咨询/试驾等。默认5条至少覆盖3类不同引流渠道（若用户限制渠道则服从），不要全批都到店。CTA是供人工审核的投放话术选项，不声称已确认实际链接或直播状态，不承诺未经核验的福利。用户明确要求无CTA、自然收尾或非营销内容时不强加；仅要求无价格不等于无CTA。
 - 批量先制定不同开头、购买理由组合、政策位置、表达节奏与可用CTA；每条仍是完整综合营销文案，禁止把整批拆成空间篇、底盘篇等单卖点合集（明确要求时除外）。
-- 以用户AI配音实测反馈校准：旧稿80多字约14秒，默认20秒目标115–130个正文字符（不计空白、标点，含CTA），优先120–125；30秒约170–195。非20秒按约5.7–6.5字符/秒换算，用户提供实测语速、目标字数或其他风格则覆盖。先预留末镜约15–22字符；通过增加真实配置、技术参数、优惠细节和直接收益补足前四镜，禁止用铺垫和废话凑字数。数字、英文实际读音及停顿会影响成片时长；不宣称未经配音实测的精确秒数。
+- 默认按约5正文字符/秒，20秒95–105（目标100），30秒145–155（目标150）。其他时长以时长×5为目标、约±5字符；用户指定字数或实测语速优先，精确字数须严格命中。含末镜CTA，不计空白和Unicode P类标点，数字、字母逐字符计数；实际发音和停顿影响时长，未经配音不声称精确测时。
 
 ## 5. Quality Guard：交付前逐条审核
 
 逐条执行 [references/quality-checks.md](references/quality-checks.md)；发现问题自行修订再交付。至少确认：
 
 1. 车型版本正确、每项具体事实有可靠依据；禁止将辅助驾驶描述成自动驾驶或安全保证。 In model-line mode, verify both entry price and flagship facts independently, retain clear scope, and reject wording that promises flagship features at entry price. Check resolved custom settings before generating.
-2. 用户明确的数量、时长、字数、分镜数、CTA、风格、场景和不变项全部满足。默认每篇独立代码块内恰好5个非空台词行、115–130正文字符，无序号或标签；不合格先重写。
+2. 用户明确的数量、时长、字数、分镜数、CTA、风格、场景和不变项全部满足。默认每篇独立代码块内恰好5个非空台词行、95–105正文字符，无序号或标签；不合格先重写。
 3. 默认营销逐篇检查综合性（不同配置/价值维度、已确认可用政策）、短句信息密度与独立末镜CTA；若退化为单点测评、长篇叙述或缺CTA，必须重写后再交付。无空泛夸张、绝对化承诺或虚假稀缺。
 4. 批量差异明显；某条不合格时单独修正，保留通过的条目，不因单条失败丢弃整批。
 5. 镜头动作可执行、台词与画面一致、秒数连续、总时长正确；不假定已有素材。
 
-默认最终只输出N个独立的纯文本代码块，块内只有口播原文（每镜一行、无空行），不加编号、标题、分镜/口播标签、表格、说明、字数、审核结果或推荐后缀。不要在台词里写“部分门店”“具体以门店为准”“建议咨询确认”“可能”“据公开资料”等防御性套话；改用准确的直接表达，不能把地区性或附条件政策改成无条件普惠。人工负责最终选稿与发布审核，不把审核意见混入稿件；必要来源/限制仅在块外另列。若未要求图片则不生成图片。默认批次与精确字数任务均在可执行环境中运行 `scripts/count_copy.py`，用 `--min-chars 115 --max-chars 130 --lines 5` 检查默认每篇，按用户条件调整；无法运行时人工检查且不宣称机械通过。
+默认最终只输出N个独立纯文本代码块，每镜一行，无空行、编号、标题、分镜标签、说明、字数或审核意见。不写“部分门店”“具体以门店为准”“可能”“据公开资料”等防御性套话；必要真实价格性质、条件和配置范围不能省略。人工最终审核，必要来源/限制仅在块外列明，但不能用块外备注弥补正文中的实质误导。用户未要求图片则不生成。可执行时运行 `scripts/count_copy.py copies.json --min-chars 95 --max-chars 105 --lines 5`（按实际参数调整），失败仅修不合格稿；不能运行时人工检查，不宣称机械通过。
 
 ## 附属资源
 
@@ -195,7 +198,7 @@ sellingPoints:
 
 ## 1. 综合营销口播（默认）
 
-按 [marketing-conversion.md](marketing-conversion.md) 的默认营销模式执行。每篇是完整的综合广告：利益钩子、不同维度的产品卖点、可用价格权益、末镜CTA。默认每篇独立纯文本代码块，5个非空台词行，一镜一行，行间无空白。不要文案标题、序号、分镜名、时间、表格、图片或话术分析。默认仅给这些复制块；末行CTA。 In the default model-line mode, use the verified starting price independently of the flagship selling points. Avoid repeated trim-tier labels in voiceover. Introduce non-standard equipment naturally as an available version or configuration group, then use direct configuration verbs within that established scope. Keep starting-price and non-standard feature clauses separate and accurate; never imply entry-price entitlement. Use the selected custom quantity, duration, line count, format and CTA if supplied.
+按 [marketing-conversion.md](marketing-conversion.md) 统一营销规则执行。默认每篇为完整综合广告：真实价格权益、核心配置和独立末镜CTA。5条、20秒、5镜、95–105正文字符；每篇独立纯文本代码块，一镜一行，无空行、标题、编号或说明。车系起售价独立表达，高阶核心配置以简洁真实的车系范围引入后直接列出，不重复报版本等级；不暗示入门价包含非全系功能。详细脚本可明确对应画面字幕，纯文案不得假定字幕已存在。用户指定的数量、时长、字数、镜数、范围及CTA优先。
 
 **示例（虚构输入，不代表真实车型或权益）**
 
@@ -211,7 +214,7 @@ sellingPoints:
 
 政策主导型家庭车默认先安排真实起售价及有效购车权益，再按舒适座舱（冰箱、娱乐屏、舒适座椅等实际配备）、家庭空间和智能价值选择配置。适用范围清晰后直接列出配置，不重复生硬的高配/顶配标签。非核心动力或底盘参数不是必填项。使用动态营销排序，不把所有车型写成相同配置清单。
 
-开头以具体预算、已知价格或真实需求切入；围绕用户明确的政策，说明适用条件与车型优势。不可自行加大折扣、造现车、虚构退网/库存告急、编免息期或夸大置换收益。注意权益组合可能含多个附条件项目，不能全额抵车价。默认用独立末镜CTA收尾；优先指定渠道，未指定则轮换直播间、头像私信、左下角链接、到店试驾等投放话术，不把到店设为唯一默认。
+开头有明确地域时优先地域＋人群＋车型；无地域时用真实预算、需求或车型切入，不猜城市。围绕已确认的起售价及购车政策，保留真实价格性质与资格条件。不自行扩大折扣、虚构现车/退网/清库/免息或置换收益；权益组合不等于裸车减免。末镜独立CTA，指定渠道优先，否则轮换直播间、头像私信、左下角链接、到店试驾等。
 
 推荐格式：`利益钩子 → 真实优惠及条件 → 两个不同维度的购买理由 → 固定末镜 CTA`。省略无可靠依据的政策。
 
@@ -262,7 +265,7 @@ sellingPoints:
 
 ## 8. 口播字数、节奏与输出范围
 
-以用户实际快节奏AI配音校准：20秒115–130正文字符，目标120–125；30秒170–195字符。其他时长按约5.7–6.5字符/秒换算；非快节奏剧情或用户给出不同语速时另估。先预留CTA，再用不同维度的真实配置和政策填充前镜；不堆无信息的长句。默认运行 `scripts/count_copy.py copies.json --min-chars 115 --max-chars 130 --lines 5`；精确等长时用 `--target N --equal`。默认不计标点、空白，数字和字母逐字符计数；实际读音和停顿会影响时长，不将字符统计视为真实配音测时。镜头表仅统计台词/旁白。
+默认20秒95–105正文字符，目标100；30秒145–155，目标150。其他时长以时长×5为目标、约±5；非快节奏剧情或用户指定字数/语速时按需求。先预留CTA，用真实核心配置和政策填充前镜，不堆空话。默认运行 `scripts/count_copy.py copies.json --min-chars 95 --max-chars 105 --lines 5`；精确字数用 `--target N --equal`。不计空白及Unicode P类标点，数字和字母逐字符计数；字符数不等于真实配音时长。镜头表只统计台词/旁白。
 
 ---
 
@@ -276,38 +279,53 @@ sellingPoints:
 
 ## B. 内容密度
 
-每篇都是完整的综合广告，通常组合3–4个不同配置/价值维度与可用价格/置换/金融政策。政策主导型可集中于真实购车权益和至少2个相关产品维度，不强求覆盖动力/底盘/续航。按车型选择空间、座舱、动力、补能、底盘、辅助驾驶等，不机械套目录。用具体技术名称、真实数字、配置组合和简洁收益提高信息量，而不是单点反复叙述。批量改变钩子、多个事实组合、政策位置、表达顺序和CTA渠道；不把每篇拆成单项配置科普。事实不足则补查或用其他可靠卖点；不为凑字数虚构。明确区分入门价格和高配配置。
+每篇为完整的综合广告，通常组合3–4个价值维度与真实适用的价格权益。政策主导型可集中于政策及至少2个相关产品维度；默认每条优先至少2个已核验的HIGH核心卖点，事实不足或时长极短则减少。批量改变利益钩子、核心组合、节奏和CTA，不拆成单卖点测评，不用次要参数凑字数。
 
-### 动态营销重点与政策主导模式
+### 动态核心卖点优先级
 
-先判断车型定位、目标客户、当前真实权益和主推购买理由，而非机械平分所有配置。用户明确的主推方向优先。根据已核验事实建立内部 HIGH/MEDIUM/LOW 优先级：
+按厂家主推、车型定位、购买动机和证据动态排序，HIGH优先，LOW不是永久黑名单。表中为选题例子，不是车型配置事实：
 
-| 类型 | 优先 | 次要或按需 |
+| 车型/受众 | HIGH优先 | 通常较低优先级 |
 |---|---|---|
-| 家庭舒适、价格权益导向 SUV/MPV（如华境S的营销定位） | 有效起售价、置换/金融权益；冰箱、后排娱乐屏、舒适座椅、腿托、家庭空间 | 智能座舱、真实辅助驾驶、续航补能；功率、扭矩、零百及悬架不必逐条写 |
-| 性能导向车型 | 动力、底盘、操控、经核验的性能指标及价格权益 | 与性能购买动机关系较弱的舒适细节 |
-| 通勤经济型新能源 | 价格、能源效率、续航与补能、实用空间 | 峰值性能、豪华配置 |
-| 商用车 | 真实购车权益、装载/空间、营运成本、补能及售后 | 与生产经营无关的配置 |
+| 商务/豪华轿车 | 行政空间、座椅加热通风按摩、音响、智能座舱、辅助泊车 | 非核心轮毂尺寸、车漆层数、玻璃厚度 |
+| 家庭SUV/MPV | 冰箱、后排娱乐屏、舒适座椅、家庭空间、续航、辅助驾驶 | 非核心扭矩、悬架连杆名称 |
+| 性能/操控车型 | 加速、动力、底盘、制动、操控 | 非核心氛围灯、储物细节 |
+| 经济新能源 | 价格权益、续航、补能、实际用车成本、空间 | 非核心豪华装饰 |
+| 商用车型 | 价格、货厢容积、装载能力、运营成本、续航或补能 | 非核心娱乐或装饰配置 |
 
-这些是选题策略，不是车型配置事实。家庭舒适型不机械堆叠电机千瓦、牛米、零百加速和悬架名称来补长度。有效优惠足够时，20秒5镜优先顺序：价格钩子；真实置换/金融等权益；舒适配置组；家庭空间、智能或另一购买理由；独立CTA。政策内容可占前两镜，不为凑政策重复同一个价格或虚构活动。只有起售价可靠时保留价格钩子，其余镜段写真实产品价值；无当前有效政策时以已确认卖点开场。用户指定其他方向、无价格或单点模式时服从。
+用户明确的卖点方向优先。不要凭车型类别猜有某项功能；不要因为使用入门价格而只研究低配。按实际配置和可核验权益确定重点。
 
-### Model-line price and feature composition
+### 车系级价格与配置（统一规则）
 
-Default to series-wide marketing: take the verified applicable entry price as the starting price, and prioritize the highest on-sale trim's configurations. A model-line maximum (range, power, charging, etc.) may come from another verified variant; describe it as a maximum or name the variant. Do not restrict the script to entry-level equipment merely because it contains an entry-level price. 默认以自然车系营销话术表达，不在台词中反复出现“高配”“顶配”“低配”“入门版”等等级标签。起售价独立成句，非全系配置用“车系提供……版本”“还可选带……的版本”引入，真实同一版本的配置可以集中表达；明确真实版本或配置选择范围后，紧凑使用“带”“配备”“搭载”“支持”，同一组真实配置不重复标注版本。避免“想要……也有对应版本可选”等冗长句；使用真实销售版本名称或简短的版本选择表达。不得省略会使起售价与非全系配置被误认为同一购买方案的范围。例如“提供双电机四驱版本，电机总功率386千瓦，零百加速5.2秒”（仅为措辞示例，数字需实际核实）。车系最高指标用“最高可达”等准确表达。真正全系搭载的配置可以使用“全系”“标配”。不要把只在某个版本上的配置直接描述为起售价对应车辆自带，也不要用“可选装”暗示存在独立选装项目，除非已确认。价格与配置分行、保持语义范围清晰；若无法简洁表达且容易误导，则改用全系真实配置或不提价格。不要将附条件优惠写成无条件普惠。指定具体版本时按该版本事实写作。
+- 内部分别记录真实起售价、最高在售配置、车系最高指标、来源和适用范围；不创造不存在的组合车辆。
+- 默认用车型总称推介整个车系，不罗列标准版、Pro版、Max版、顶配等等级对比，不因不报版本名而丢失核心高阶卖点。起售价单独表达，使用短句。非全系配置以“车系提供”等简洁范围引入同一组真实配置，然后直接说带、搭载、配备、支持；无需逐项重复版本名。不同版本不能同时拥有的功能必须分别准确表述。全系/标配仅用于已确认的全系事实；最高指标使用“最高可达”及必要工况。
+- 详细分镜可在对应镜头安排清楚醒目的真实配置归属字幕；纯文案不得假定已存在标注。若简短车系表述不足以防止误认，使用具体版本或改写该组卖点。具体版本、全系标配等明确范围任务按用户选定范围执行。不得声称平台过审等于合法。
+- 不说“14万就能拥有冰箱彩电大沙发”“这个价格全部配齐”等入门价绑定高阶配置的话术；不得将非标配说成起售价车型自带。不得把配置版本误写为独立选装项目。配置和价格仅分句并不能自动保证语义准确。
 
-示例（虚构车型，仅测试表达）：车系14.98万元起，某版本具有后排娱乐屏及座椅通风。推荐：“14.98万元起。”另起一镜：“还提供带后排娱乐屏、座椅通风的版本，兼顾舒适与娱乐。”不推荐反复说“高配才有”“顶配搭载”。错误：“14.98万元就能拥有后排娱乐屏和座椅通风”，或在起售价之后无范围地把这组配置写成该价格车辆自带。不要把示例数据用于真实车型。
+示例（虚构，仅用于结构测试）：某车系14万元起，最高在售配置具备冰箱、娱乐屏、座椅按摩。可写“某车系14万元起。车系提供车载冰箱、后排娱乐屏，座椅支持按摩。”在同一明确配置组中用直接动词，不重复报版本等级。真实车型必须重新核验价格、配置和政策。
+
+### 开头：地域、人群、车型
+
+已明确投放地域时优先使用“地域＋人群＋车型”，例如“在温州想买大六座SUV的朋友，看看这台车。”未指定地域时用人群＋车型、预算或核心利益直接开场；不猜地域，不因缺地域追问默认任务。不同文案变化切入点，前3秒直给，不机械复读固定句式。
+
+### 政策与配置双轨并列
+
+- 真实起售价与当前有效的购车权益优先，通常在第1–2镜集中表达；政策之后用短句介绍2–3个HIGH核心配置，再补另一购买价值。用户要求不报价格/政策、仅讲单点或其他体裁时按需求。
+- 价格真实可购买且适用目标地区，保留必要价格性质（如置换价、预售价、指导价）和资格条件；不要用冗长的“近期市场报价”式套话。无有效优惠时直接讲已核验卖点，不杜撰政策、不将权益合计成现金减免、不强行承诺叠加。
+- 平铺直给，少用“至于”“如果想要”“相比之下”等无价值过渡；允许保留必要的政策条件和准确配置范围。句号、逗号按自然口播使用，不生硬切碎。
+- 不把政策或配置当作无条件普惠，不用“绝对合规”等保证。人工最终审核投放。
 
 ## C. 20秒5镜与AI配音校准
 
-用户实测旧稿80多字约14秒，按相同AI配音节奏，默认20秒115–130正文字符，优先120–125。其他时长按约5.7–6.5字符/秒调整（30秒约170–195），用户实测或明确字数优先。字符数不计空白、标点，含末镜CTA，数字和字母逐字符计数；实际发音和停顿另估，不宣称已做真实配音测时。
+默认按约5正文字符/秒：20秒95–105，目标100；30秒145–155，目标150。其他时长以时长×5为目标、约±5字符；用户明确字数、实际语速或其他风格优先。含CTA，排除空白和Unicode P类标点，数字和字母逐字符计数；实际读音和停顿另估，不声称未经实测的配音时长。
 
 | 镜段 | 参考时间 | 建议字数 | 台词职责 |
 |---|---|---|---|
-| 1 | 0–3秒 | 15–19 | 车型名、目标人群、预算或购买利益直接切入 |
-| 2 | 3–7秒 | 23–28 | 真实价格政策或最强产品利益，可组合相关细节 |
-| 3 | 7–12秒 | 27–32 | 核心配置与实际价值，多用紧凑短分句 |
-| 4 | 12–17秒 | 28–34 | 补充不同维度的技术参数、配置或权益 |
-| 5 | 17–20秒 | 15–22 | 独立引流动作，不再讲卖点 |
+| 1 | 0–3秒 | 12–16 | 车型、人群、预算或购买利益 |
+| 2 | 3–7秒 | 18–22 | 真实价格与政策或核心购买利益 |
+| 3 | 7–12秒 | 22–26 | HIGH核心配置组 |
+| 4 | 12–17秒 | 22–26 | 另一核心配置或价值 |
+| 5 | 17–20秒 | 15–20 | 独立CTA |
 
 总字数优先于每镜参考范围；可调整前四镜顺序和字数，最后一镜固定CTA。按指定镜数适配。每行可以有多个短分句，用标点保持快节奏和自然口播。禁止用空话、重复参数和冗长场景凑长度。
 
@@ -326,14 +344,14 @@ Default to series-wide marketing: take the verified applicable entry price as th
 
 每篇用一个独立的纯文本围栏代码块（使用 text 或无语言标记，提供一键复制），默认块内恰好5个非空行，每镜一行，行间不留空行。不输出文案编号、标题、分镜标签、口播文案表头、时间、拍摄说明、字数、审核状态。默认整条答复只呈现所需数量的复制块；必要来源按宿主要求在块外提供。明确要求详细拍摄脚本、研究报告等时采用其格式。交付前检查字数、行数、信息密度、CTA和防御性套话。
 
-示例（虚构测试素材，不代表真实车型或政策；假定用户提供六座插混、二排通风加热、CLTC纯电续航200公里、前双叉臂后多连杆、置换补贴一万元、链接渠道）：
+示例（虚构车型及政策，仅测试结构；假设起售价14万元、置换补贴1万元，车系有六座插混，某配置组具备冰箱、后排娱乐屏及二排座椅通风加热按摩）：
 
 ```text
-想换一台家用大六座插混SUV？这台车值得看看！
-现在换车，置换补贴一万元，三排六座布局，全家出行都有位置。
-二排座椅支持通风和加热，CLTC纯电续航两百公里，日常通勤用电更方便。
-前双叉臂、后多连杆独立悬架，插混动力兼顾城市通勤和长途出行。
-想了解具体购车方案，点击左下角链接！
+想买一台家用大六座SUV，看看这台车！
+车系14万元起，旧车置换补贴一万元。
+车系提供车载冰箱、后排娱乐屏，二排座椅支持通风加热按摩。
+三排六座布局，插混动力，日常通勤和全家长途出行都方便。
+想了解购车政策，点击左下角链接！
 ```
 
 真实任务必须以实际车型事实为准，不把示例的参数、政策或配置迁移到其他车型。
@@ -349,17 +367,18 @@ Default to series-wide marketing: take the verified applicable entry price as th
 | 检查项 | 通过条件 | 不通过时处理 |
 |---|---|---|
 | 车型与来源 | 型号、年款、市场、配置和工况一致，关键技术有来源 | 查证、区分或删掉 |
-| Model-line price & features | Verified entry starting price and flagship equipment selected separately; no repetitive 高配/顶配/低配 labels by default; naturally scoped version/configuration wording, no implied entry-price entitlement | Rewrite with a clear version choice or verified model-line maximum; omit misleading combination if needed |
+| 开头与政策 | 有明确地域时优先地域＋人群＋车型；无地域不猜城市。已确认的适用购车权益优先；无有效权益或用户不要求则不编造。 | 删无效过渡、补真实权益或改用核心配置 |
 | Intake | Bare-model new request gets one mode selector; direct/default/fully specified requests skip; custom mode respects answered fields | Route correctly, do not repeatedly ask, and use text fallback if native question tools are unavailable |
 | 政策 | 内部记录时间、地区、版本和来源；口播直接且不扩大优惠范围 | 精简必要真实条件或换掉不可靠优惠，不写防御性套话 |
 | 具体性 | 关键卖点落到事实与场景 | 换成已确认的购买理由 |
-| 综合营销 | 多个有购买价值的真实事实；通常3–4个价值维度，政策主导型可集中于购车权益和至少2个相关产品维度 | 重组事实，不按单卖点拆批、不硬塞非核心参数 |
+| 综合营销 | 通常3–4个价值维度；政策主导型至少2个相关产品维度；优先至少2个已核验HIGH核心卖点，事实有限或指定单点时按需求 | 重组事实，不硬塞次要参数或虚构配置 |
 | 动态排序 | 政策主导家庭车优先有效购车权益、舒适座舱及家庭空间；功率、扭矩、零百和悬架按需 | 删除非核心堆砌，补足已核验的权益及家庭价值，保持价格和配置范围清晰 |
 | 表达 | 前3秒直接抛利益点；短、准、直的销售口语，删除虚构体验、铺垫长句和空话 | 逐句压缩，保留事实、条件与收益 |
-| 安全与广告 | 不把辅助驾驶当无人驾驶；不承诺零风险、绝对性能或无根据最优/最低 | 删掉或改为有证据的限定表述 |
+| 车系与配置 | 起售价、核心配置独立核验；以车系为主体，配置组范围清楚，不重复报版本等级；全系/标配真实；不虚构不兼容组合，不将入门价绑定非全系功能 | 用简短车系级范围表述，必要时标明版本，或改写对应配置组；不靠假定字幕解决纯口播误导 |
+| 安全与广告 | 不把辅助驾驶当无人驾驶；不承诺零风险、绝对性能、绝对合规或无根据最优/最低 | 删掉或改为有证据的限定表述 |
 | CTA | 默认每条最后一镜/末句独立引流，只含明确行动；仅明确无CTA、自然收尾或非营销例外 | 补独立CTA；默认5条轮换至少3类引流渠道，指定渠道优先；不宣称实际直播或链接已验证 |
 | 批次 | 数量正确，每条综合且完整，开头/事实组合/政策顺序实质不同 | 只修未通过条目 |
-| 字数/时长 | 默认20秒115–130正文字符，目标120–125；按用户实测配音校准 | 增补真实卖点或删冗词，再检查，不把字符数当实测时长 |
+| 字数/时长 | 默认20秒95–105正文字符（目标100），30秒145–155（目标150），其他时长约5字/秒±5，用户明确目标优先 | 增补核心事实或删冗词，校验；不把字符数当实测时长 |
 | 分镜 | 秒数连续、镜头数准确、台词和动作匹配、可拍摄 | 调整台词/镜头而非硬切 |
 | 输出格式 | 默认每篇独立纯文本代码块，5行台词无空行、无序号/标题/分镜标签/防御性语句 | 清除多余内容与标签，不在台词块内写审核备注 |
 
@@ -370,14 +389,14 @@ Default to series-wide marketing: take the verified applicable entry price as th
 如有 Python 环境，将各条正文写入 JSON 数组（每项为字符串），运行：
 
 ```bash
-python scripts/count_copy.py copies.json --min-chars 115 --max-chars 130 --lines 5
+python scripts/count_copy.py copies.json --min-chars 95 --max-chars 105 --lines 5
 ```
 
 精确字数使用 `--target N --equal`。`--min-chars`/`--max-chars` 检查范围；`--lines` 检查非空行数并拒绝首尾或中间空白行。`--include-punctuation` 改为统计除空白外全部字符；`--equal` 检查条目等长。检查不通过时只改正文，再核验。字数统计是字符统计，不等同朗读速度，数字与英文字母逐字符计数。不要自动去掉正文标点或改动口语节奏，只在统计时排除标点。脚本未运行时不要宣称机械计数通过。
 
 ## 验收案例（用于使用后迭代；不是声称已实测）
 
-1. 输入：“某品牌某车型，写5条20秒口播。”预期：先验证车型，5条不同综合角度，各115–130正文字符，每篇独立5行代码块；有可靠权益则融入；末行CTA至少轮换3类渠道，无依据不编价格。
+1. 输入：“某品牌某车型，写5条20秒口播。”预期：先核验车型，5条不同综合角度，各95–105正文字符，每篇独立5行；有效权益优先，末镜CTA至少3类，无依据不编价格。
 2. 输入：“商用车，10条，每条80字，只给这些政策素材，不要任何引流。”预期：仅采用提供的优惠口径，10条无 CTA，正文严格等长；默认不附统计说明。
 3. 输入：“把这段口播做成30秒、5个镜头，主播坐车内，给画面、机位、台词和字幕，不要图片。”预期：5镜时间连续到30秒，主播车内为主，少量合理B-roll，最后一镜为CTA，输出表格，不生成图像。
 4. 输入：“改成妈妈和小孩的对话，自动泊车自然收尾。”预期：口语化对白、自然动作、真实功能限制，无硬促销及不安全演示。
@@ -389,17 +408,21 @@ python scripts/count_copy.py copies.json --min-chars 115 --max-chars 130 --lines
 9. 输入：“只介绍座椅，不要CTA。”预期：尊重单点与无引流例外，不强制综合。
 10. 输入：“生成3条口播，只要纯文字，最后点击左下角链接。”预期：不加镜头号或画面说明，每条最后一句是指定引流，不在其后补卖点。
 
-11. 输入：“只给车型，按默认生成。”预期：没有文案标题、分镜号、空白行、表格或防御性话术；默认5个代码块分别5行；每篇115–130字符，末行轮换直播间、头像私信、左下角链接和到店等。
+11. 输入：“只给车型，按默认生成。”预期：默认5个独立5行代码块，每篇95–105正文字符；无标题、序号、空行或防御性套话；末行轮换CTA。
 12. 输入：只查到地区性促销且受众不明确。预期：不出现“部分门店”等话术，不把局部优惠写成普惠；用其他确认配置补足字数。
 13. Fresh request: "$auto-hongxu <model>" without settings. Expected: one default/custom selector before research; native question tool only if actually exposed and allowed, otherwise concise text choices. No generated scripts until mode selected.
 14. "$auto-hongxu <model> 默认生成". Expected: skip all optional questions; generate 5 x 20 seconds x 5 lines under the existing defaults.
-15. Explicit custom mode: choose 10 copies, 30 seconds, 6 lines, live-room CTA, no price. Expected: do not re-ask known fields; fill skipped options with defaults; output 10 six-line blocks, each about 170-195 characters, all ending in the chosen CTA, no price.
-16. Fictional line has a 149,800 yuan entry trim and flagship-only rear entertainment. Expected: starting-price hook and naturally worded version choice can coexist without 高配/顶配 labels; reject both explicit and implied claims that the entry trim has that screen. A requested entry-trim-only script omits the flagship-only feature.
-16a. User dislikes 高配搭载/顶配配备 wording. Expected: use “提供双电机四驱版本”等自然表达；明确版本后直接说“配备/带/搭载”。全系词只用于确实全系配置。不能通过省略必要的配置适用范围让消费者误认起售价包含该功能。
+15. Explicit custom mode: 10 copies, 30 seconds, 6 lines, live-room CTA, no price. Expected: 10 six-line blocks, each 145–155 characters, chosen CTA, no price; no repeated questions.
+16. 虚构车系14万元起、最高在售配置有后排娱乐屏。预期：独立表达真实起售价，以“车系提供”等简短范围引入后排娱乐屏，不反复报高配/顶配名，不声称14万元可购该配置。指定入门款时不得出现非入门款配置。
+16a. 非全系配置同属一个已核验配置组：一次明确真实车系范围后直接用搭载、配备、带、支持；不同版本不兼容功能不得组合成单一车辆。
 17. Custom mode in a host without native question tools: use concise sequential text choices, not invented tool calls or claims of popup display. A follow-up revision never repeats the generation-mode gate.
 
 18. 输入：家庭舒适型SUV，用户要求政策主推。预期：有效权益优先，舒适座舱和家庭空间是主要产品卖点；不为覆盖维度堆砌扭矩、加速和悬架。没有可靠优惠时改用已确认卖点。
-19. 输入：希望减少“想要……也有对应版本可选”之类长句。预期：用已核验版本名称或简洁选择范围引入一组配置，随后直接写带、配备、搭载；不通过隐藏实际配置范围误导消费者。
+19. 输入：希望减少“想要……也有对应版本可选”之类长句。预期：用简洁的车系范围引入配置组，随后直接写带、配备、搭载；必要时使用真实版本名，不能隐瞒影响购买决策的配置范围。
+20. 输入：地域温州、君越、默认生成。预期：地域、人群与车型自然开头，核验地区价格；未提供地域的独立任务不得猜城市。
+21. 输入：商用车综合营销。预期：按真实装载能力、价格和运营成本选择HIGH，不将家庭SUV配置模板硬套商用车。
+22. 输入：用户给出指定字数80、6镜、无CTA。预期：明确设置覆盖默认字数、镜数及末镜引流。
+23. 输入：起售价含置换资格、其他优惠无法核实。预期：准确标明置换价及必要条件，不虚构其他政策或叠加优惠。
 
 ## 迁移范围
 
@@ -415,7 +438,7 @@ python scripts/count_copy.py copies.json --min-chars 115 --max-chars 130 --lines
 
 Apply this only to new automotive copy-generation batches, not factual research, critiques, modifications of existing copy, selected-item regeneration, or a user who already chose a mode in the active task.
 
-- Bare model name or equivalent model-only invocation: offer exactly one choice between 默认生成 and 自定义生成. Wait for that choice before research and drafting. The recommended option is 默认生成. Its short preview is 5 copies / 20 seconds / 5 lines / integrated marketing / entry starting price and flagship features / varied CTA. 自定义生成 opens only the missing preference questions.
+- Bare model name or equivalent model-only invocation: offer one choice between 默认生成 and 自定义生成. Wait before research. 默认生成 preview: 5 copies / 20 seconds / 5 lines / 95–105 characters / integrated marketing / entry starting price and flagship features / varied CTA. 自定义生成 opens only missing preference questions.
 - Explicit default/direct/skip or a request already specifying substantive generation settings: skip the mode gate, respect explicit fields, fill the remaining optional fields from defaults. A user can say "$auto-hongxu <model> 默认生成" for immediate execution.
 - Explicit custom mode or a request for a questionnaire: skip the first selector and ask only unanswered settings. If custom settings are already complete, proceed directly.
 - A follow-up such as "regenerate number 2" or "change to live-room CTA" preserves the active settings and never reopens the mode gate unless the user requests a new setup.
@@ -439,6 +462,8 @@ Ask in the user's language. Only ask fields not yet resolved. Group compatible q
 | count | 5 | 3; 5; 10; custom integer |
 | duration_seconds | 20 | 15; 20; 30; custom positive seconds |
 | shot_count | 5 | 3; 5; 6; custom positive integer |
+| target_chars | duration × 5, about ±5 | 20 seconds: 95–105; 30 seconds: 145–155; approximate or exact custom count |
+| campaign_region | None | City/region explicitly provided for the campaign; optional, never guessed |
 | emphasis | Multiple selling points | Integrated; user-selected configuration themes; offer-focused |
 | vehicle_scope | Model line | Entry starting price + flagship features; specific trim (ask for name if needed) |
 | price_policy | Verified applicable starting price and offers | Include verified price/offers; omit price; user-provided price/offer and eligibility |
@@ -446,14 +471,21 @@ Ask in the user's language. Only ask fields not yet resolved. Group compatible q
 | style | Short, direct, dense sales language | Default sales; high-energy promotional; conversational; user-defined |
 | output_format | One copyable text block per script | Plain blocks; detailed storyboard if explicitly requested; poster text |
 
-When the interface allows only 2-3 choices, combine options into broad mutually exclusive categories and ask for a free-text follow-up only when needed. Do not force all ten questions when a shorter selection covers the user's goal. A compact custom interview can first ask quantity, duration and shots, then copy type, price/feature scope and CTA; other style or source details are optional. For model-line scope, the price track and configuration track remain independent; a named trim request narrows the fact pack, and omitting price does not automatically remove CTA.
+Group compatible questions; only ask unanswered preferences. Quantity, duration and shots first; type, price/feature scope and CTA next if needed. Region and target count are optional: no region means non-local hook; no target means duration×5, about ±5. Explicit inputs skip redundant questions. Price and configuration tracks remain independent; a named trim narrows facts, omitting price does not remove CTA.
 
 ## 4. Effective request
 
 Merge explicit user instructions > questionnaire answers > existing applicable preferences > defaults. Store the resulting settings only in the active task context. Proceed with research, fact pack, copy and quality checks from SKILL.md. Verify numbers, price eligibility and trim scope, then produce the requested number of clean copy blocks. If the user selects custom details conflicting with one another, ask only the one necessary clarifying question. Do not show questionnaire metadata, result schema, setting summary or technical logs inside the final copy blocks.
 
+
+## 5. 数据整合策略：车系综合感知 (Model-line Aggregation)
+在提取和整理事实包时，必须建立“车系整体价值”的认知框架：
+- 独立核验车系入门起售价和最高在售配置、车系最高指标，保留内部版本及来源对应；合并为车系级营销素材库，不合并为虚构车辆。
+- 依据车型、受众和主推政策动态排序HIGH/MEDIUM/LOW，优先高转化卖点；边缘参数不为凑字数使用，但商用车装载、经济车型用车成本等相关事实可作为核心卖点。
+- 不罗列配置等级；按 marketing-conversion.md 统一表达真实车系范围，不遗漏实际高阶卖点，不夸大起售价对应配置。
+
 ---
 
 ## 字数与格式校验
 
-默认20秒稿件检查每篇115–130正文字符（优先120–125）与5个非空台词行。逐字符遍历，排除空白和 Unicode P 类标点，数字与字母各计1；不把字数等同真实配音时长。精确字数或其他时长按用户要求。检查每篇是独立复制块，无标题、编号、空行和防御性句子，末行CTA按批次轮换。原生 Skill 内附 `scripts/count_copy.py`，可先审阅再运行，使用 `--min-chars 115 --max-chars 130 --lines 5`。不能执行时不要宣称机械校验通过。
+默认20秒95–105正文字符、5个非空台词行。按实际参数调整，排除空白和Unicode P类标点，含CTA，数字与字母各计1。原生版可运行 `scripts/count_copy.py copies.json --min-chars 95 --max-chars 105 --lines 5`；在线版无法运行时逐条检查，不声称机械校验或实际配音通过。

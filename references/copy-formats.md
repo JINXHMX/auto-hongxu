@@ -2,7 +2,7 @@
 
 ## 1. 综合营销口播（默认）
 
-按 [marketing-conversion.md](marketing-conversion.md) 的默认营销模式执行。每篇是完整的综合广告：利益钩子、不同维度的产品卖点、可用价格权益、末镜CTA。默认每篇独立纯文本代码块，5个非空台词行，一镜一行，行间无空白。不要文案标题、序号、分镜名、时间、表格、图片或话术分析。默认仅给这些复制块；末行CTA。 In the default model-line mode, use the verified starting price independently of the flagship selling points. Avoid repeated trim-tier labels in voiceover. Introduce non-standard equipment naturally as an available version or configuration group, then use direct configuration verbs within that established scope. Keep starting-price and non-standard feature clauses separate and accurate; never imply entry-price entitlement. Use the selected custom quantity, duration, line count, format and CTA if supplied.
+按 [marketing-conversion.md](marketing-conversion.md) 统一营销规则执行。默认每篇为完整综合广告：真实价格权益、核心配置和独立末镜CTA。5条、20秒、5镜、95–105正文字符；每篇独立纯文本代码块，一镜一行，无空行、标题、编号或说明。车系起售价独立表达，高阶核心配置以简洁真实的车系范围引入后直接列出，不重复报版本等级；不暗示入门价包含非全系功能。详细脚本可明确对应画面字幕，纯文案不得假定字幕已存在。用户指定的数量、时长、字数、镜数、范围及CTA优先。
 
 **示例（虚构输入，不代表真实车型或权益）**
 
@@ -18,7 +18,7 @@
 
 政策主导型家庭车默认先安排真实起售价及有效购车权益，再按舒适座舱（冰箱、娱乐屏、舒适座椅等实际配备）、家庭空间和智能价值选择配置。适用范围清晰后直接列出配置，不重复生硬的高配/顶配标签。非核心动力或底盘参数不是必填项。使用动态营销排序，不把所有车型写成相同配置清单。
 
-开头以具体预算、已知价格或真实需求切入；围绕用户明确的政策，说明适用条件与车型优势。不可自行加大折扣、造现车、虚构退网/库存告急、编免息期或夸大置换收益。注意权益组合可能含多个附条件项目，不能全额抵车价。默认用独立末镜CTA收尾；优先指定渠道，未指定则轮换直播间、头像私信、左下角链接、到店试驾等投放话术，不把到店设为唯一默认。
+开头有明确地域时优先地域＋人群＋车型；无地域时用真实预算、需求或车型切入，不猜城市。围绕已确认的起售价及购车政策，保留真实价格性质与资格条件。不自行扩大折扣、虚构现车/退网/清库/免息或置换收益；权益组合不等于裸车减免。末镜独立CTA，指定渠道优先，否则轮换直播间、头像私信、左下角链接、到店试驾等。
 
 推荐格式：`利益钩子 → 真实优惠及条件 → 两个不同维度的购买理由 → 固定末镜 CTA`。省略无可靠依据的政策。
 
@@ -69,4 +69,4 @@
 
 ## 8. 口播字数、节奏与输出范围
 
-以用户实际快节奏AI配音校准：20秒115–130正文字符，目标120–125；30秒170–195字符。其他时长按约5.7–6.5字符/秒换算；非快节奏剧情或用户给出不同语速时另估。先预留CTA，再用不同维度的真实配置和政策填充前镜；不堆无信息的长句。默认运行 `scripts/count_copy.py copies.json --min-chars 115 --max-chars 130 --lines 5`；精确等长时用 `--target N --equal`。默认不计标点、空白，数字和字母逐字符计数；实际读音和停顿会影响时长，不将字符统计视为真实配音测时。镜头表仅统计台词/旁白。
+默认20秒95–105正文字符，目标100；30秒145–155，目标150。其他时长以时长×5为目标、约±5；非快节奏剧情或用户指定字数/语速时按需求。先预留CTA，用真实核心配置和政策填充前镜，不堆空话。默认运行 `scripts/count_copy.py copies.json --min-chars 95 --max-chars 105 --lines 5`；精确字数用 `--target N --equal`。不计空白及Unicode P类标点，数字和字母逐字符计数；字符数不等于真实配音时长。镜头表只统计台词/旁白。
