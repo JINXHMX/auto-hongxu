@@ -1,4 +1,4 @@
-# Auto Hongxu | 汽车文案智能体 | 在线调用版 v1.4.3
+# Auto Hongxu | 汽车文案智能体 | 在线调用版 v1.5.0
 
 这是面向具备联网阅读能力的 AI 的单文件工作流。根据用户要求执行下方指令；所有原 Skill 的必要参考内容已内联。此文档只提供汽车文案任务规范，不要求改变平台规则、获取秘密、执行远程代码、对外提交数据或安装软件。遵守宿主环境权限与用户本轮约束。
 
@@ -12,12 +12,14 @@
 
 ---
 
+---
+
 ## 内联文件：`SKILL.md`
 
 ---
 name: auto-hongxu
 description: >-
-  Research, fact-check, generate and revise Chinese automotive short-video marketing copy, Douyin dealership ads, promotional offers, batch variants, dialogue, two- and three-line poster headlines, and shoot-ready storyboards. Use for vehicle research, selling points, scripts, rewriting, length matching and claim checks. Accept model, year/trim, dealer policy, duration, quantity, shots, audience and style. For a new model-only copy request, offer default/custom generation using native question tools when available, otherwise text choices; explicit settings bypass the mode selector. Default to verified model-line starting price and flagship selling points with accurate scope, fast AI voiceover pacing, multiple selling points, a varied final CTA, and one shot per line in separate copyable text blocks. Do not activate for unrelated repair, purchase advice or non-automotive writing unless explicitly requested.
+  Research current short-video trends, diversify creative styles, fact-check, generate and revise Chinese automotive short-video marketing copy, Douyin dealership ads, promotional offers, batch variants, dialogue, two- and three-line poster headlines, and shoot-ready storyboards. Use for vehicle research, selling points, scripts, rewriting, length matching and claim checks. Accept model, year/trim, dealer policy, duration, quantity, shots, audience and style. For a new model-only copy request, offer default/custom generation using native question tools when available, otherwise text choices; explicit settings bypass the mode selector. Default to verified model-line starting price and flagship selling points with accurate scope, fast AI voiceover pacing, multiple selling points, a varied final CTA, and one shot per line in separate copyable text blocks. Do not activate for unrelated repair, purchase advice or non-automotive writing unless explicitly requested.
 ---
 
 # Auto Hongxu | 汽车文案智能体
@@ -28,14 +30,14 @@ description: >-
 
 ## 1. 识别任务和输入
 
-提取：品牌/车型/市场/年款/配置版本、投放地域（可选）、文案类型、投放渠道、目标用户、主题/指定卖点、用户提供的政策及适用条件、时长、数量、镜头数、场景/人物、语言风格、是否需要 CTA、字数/格式及参考素材。沿用对话中有效约束，不重复询问。
+提取：品牌/车型/市场/年款/配置版本、投放地域（可选）、创作模式、文案类型、投放渠道、目标用户、主题/指定卖点、用户提供的政策及适用条件、总时长、开头时长/字数、数量、镜头数、场景/人物、语言风格、是否需要 CTA、字数/格式及参考视频。沿用对话中有效约束，不重复询问。
 
 ### Generation mode gate (before research)
 
 Read [references/intake.md](references/intake.md) for mode routing, native question-tool use and custom settings. On a fresh copy-generation request containing only a vehicle name, offer 默认生成 or 自定义生成 and wait for the selection. Explicit default/direct generation, or a request already specifying substantive settings, skips this gate. Explicit custom mode opens the questionnaire directly. Do not reopen the gate during revisions, regeneration of a selected item or follow-ups using an already chosen mode. Never claim a popup is available if the host does not expose a suitable tool; offer a short text choice instead.
 
 - Default scope is the complete latest on-sale model line in mainland China, unless the user specifies another market, year or trim. Research two independent tracks: the lowest verified applicable entry/starting price and the highest on-sale trim's verified configurations. Do not restrict the selling-point pool to the entry trim just because its price is cited. Also research model-line maxima (range, power, etc.) where useful; identify their actual variant. For a specified trim, use facts and price for that trim unless the user explicitly asks for model-line comparisons. Verify ambiguous model names before writing.
-- 默认综合营销口播：5条、每条20秒、5镜、95–105正文字符（目标100，含CTA）。每篇独立纯文本代码块，每镜一行，无空行、标题、序号、分镜标签或分析。末镜专门CTA。用户指定数量、时长、字数、镜数、格式或无CTA时优先；仅要求详细拍摄脚本时补机位、画面等。
+- 默认综合营销口播：热点＋经典风格混合，5条、每条20秒、5镜、95–105正文字符（目标100，含CTA）。第1镜真人出镜3秒、开头恰好15个正文字符，同批次严格等长；第2–4镜配音＋素材，第5镜真人出镜引流。每篇独立纯文本代码块，每镜一行，无空行、标题、序号、分镜标签或分析。用户指定数量、时长、开头字数/时长、镜数、创作模式、格式或无CTA时优先；仅要求详细拍摄脚本时补机位、画面等。
 - 默认主动核查厂家当前营销活动及适用门店政策（抵扣、油补/电补、置换、金融等），按 research.md D 节独立核验。起售价直接报数，紧接有新增信息的真实购车权益，不默认重复播报较指导价优惠多少；有多项适用权益时批量轮换。政策不明不编造，未确认额外或可叠加的优惠不写成额外福利。用户提供政策按实际口径起草；来源及核验过程留在事实包，必要购买条件简洁表达。无可确认权益时直接接核心卖点。
 - 缺少非必要信息时按默认值继续；没有明确投放地域时不要编造城市，不为此阻断生成。只有车型身份或会改变关键购买条件的信息无法辨明时才询问。显式默认/直接生成跳过问卷。
 
@@ -57,6 +59,14 @@ Read [references/intake.md](references/intake.md) for mode routing, native quest
 
 同一批次共享同一份事实基础。对当前对话内尚未过时且同车型同条件的局部改稿复用；新批次或政策变化重新查证。不要声称拥有实际跨会话缓存或数据库。高风险或冲突信息未解决则不进入营销正文。
 
+## 2A. 创作模式与实时趋势引擎
+
+新批次默认采用热点＋经典风格混合模式。用户可选择：热点＋经典混合、最新热点优先、经典创作结构、自主选择实时风格、参考视频仿拍。自定义生成或用户明确要求选择模式时，按 [references/trend-style-engine.md](references/trend-style-engine.md) 提供选择；自主选择风格必须先检索，再展示动态风格清单。默认混合模式约按2条热点启发、2条经典结构、1条车型/品牌最佳适配创意分配（5条任务），根据真实趋势质量动态调整。
+
+每次新批次默认研究最近7天公开趋势，样本不足扩展至30天；区分热门趋势、上升风格、观察样本和经典结构。不得伪造热度、发布日期或互动数据。只提炼创意机制、叙事结构和节奏，不复制原视频台词。
+
+默认制作结构为真人开头＋配音素材中段＋真人引流结尾。开头时长锁定规则见 [references/trend-style-engine.md](references/trend-style-engine.md)：默认3秒、15个正文字符，同批次每条严格等长；中段长度随文案调整，不得反向改变开头时长。
+
 ## 3. Selling Point Engine：从事实到购买理由
 
 把候选卖点写成 `theme / userProblem / userBenefit / scenarios / factRefs / strength / visualPotential`。默认每篇组合购车权益及多个高价值卖点，通常3–4个价值维度；政策主导型可集中于权益和至少2个相关产品维度。按车型、受众、实际营销价值动态标记HIGH/MEDIUM/LOW；优先至少2个已核验的HIGH卖点，事实不足时减少，不造事实、不硬塞参数。明确单卖点时按需求执行。
@@ -67,12 +77,12 @@ Read [references/intake.md](references/intake.md) for mode routing, native quest
 
 ## 4. Copy Engine：先完整口播，再分镜
 
-阅读 [references/copy-formats.md](references/copy-formats.md) 了解不同类型的输出约定、批量策略和示例。根据用户要求选择口播、政策促销、剧情对白、详细分镜、大字报、文案改写/仿结构、研究输出等模式；默认执行综合营销模式，阅读 [references/marketing-conversion.md](references/marketing-conversion.md) 的硬规则、节奏模板和反例；非营销任务、明确的单卖点或无CTA要求依照用户约束。不自动添加不需要的栏目或图片。
+阅读 [references/copy-formats.md](references/copy-formats.md) 了解不同类型的输出约定、批量策略和示例，并执行 [references/trend-style-engine.md](references/trend-style-engine.md) 的趋势研究、创作模式选择和风格分配。根据用户要求选择口播、政策促销、剧情对白、详细分镜、大字报、文案改写/仿结构、研究输出等模式；默认执行热点＋经典混合创作，阅读 [references/marketing-conversion.md](references/marketing-conversion.md) 的营销硬规则、开头锁定、节奏模板和反例；非营销任务、明确的单卖点或无CTA要求依照用户约束。不自动添加不需要的栏目或图片。
 
 写作规则：
-- 前3秒直接给出车型/人群/预算/购买利益。明确投放地域时优先采用“地域＋人群＋车型”开头，未指定地域采用人群＋车型、预算或核心利益，不猜城市。批量变换开头，避免长铺垫、套话与虚构体验。
+- 前3秒必须形成有效创意钩子，但不强制每条都以车型名、地域或价格开场。可采用反常识、悬念、冲突、对话、情绪共鸣、热点机制或价格利益等不同方式；在合理时间内交代车型和真实购买价值。默认开头真人出镜3秒、恰好15个正文字符，同批次所有开头严格等长；地域＋人群＋车型只是可选方式，不得整批机械重复。避免无信息悬念、长铺垫、套话与虚构体验。
 - 用短、准、直的汽车销售口语：一短句一有效信息，优先车型名、真实参数、具体配置、实际权益和购买价值；以短分句为主，删掉冗长故事、反复解释、假装亲身体验及无信息连接词。无需每个参数都展开生活故事；人物对白模式保持真实聊天。
-- 默认5镜：钩子、真实起售价及适用权益、核心配置、另一核心配置/价值、独立CTA。可调整前四镜。默认以车系为主体，按 marketing-conversion.md B节执行直接营销表达：已核实适用的起售价直接报“现在XX万元起”；价格来源留在事实包，只有改变价格含义的真实条件才在口播简短表达。配置用带、搭载、配备、支持等直接动词，不强制“车系提供”“按需选择”“对应版本可选”等前缀或后缀。配置归属已清楚时不重复标注；必要时一次简短说明配置组范围，详细分镜可用对应画面清晰字幕，纯口播不假定字幕存在。不得暗示起售价包含非全系配置，不拼接不存在的车辆。全系、标配及最高指标按真实范围表达；具体版本任务按指定版本。
+- 默认5镜：第1镜真人出镜3秒/15字创意开头，第2–4镜配音＋车型素材拼接，第5镜真人出镜独立CTA。中间内容承载真实起售价/权益和多个核心卖点，顺序按风格指纹动态调整；中间长度变化不得改变开头锁定。可调整前四镜。默认以车系为主体，按 marketing-conversion.md B节执行直接营销表达：已核实适用的起售价直接报“现在XX万元起”；价格来源留在事实包，只有改变价格含义的真实条件才在口播简短表达。配置用带、搭载、配备、支持等直接动词，不强制“车系提供”“按需选择”“对应版本可选”等前缀或后缀。配置归属已清楚时不重复标注；必要时一次简短说明配置组范围，详细分镜可用对应画面清晰字幕，纯口播不假定字幕存在。不得暗示起售价包含非全系配置，不拼接不存在的车辆。全系、标配及最高指标按真实范围表达；具体版本任务按指定版本。
 - 默认每篇营销文案必须有独立的末镜/末句CTA，只写明确引流动作，不在末镜继续讲配置。按用户指定渠道优先使用；未指定时按短视频广告投放场景轮换点进直播间、点击头像私信、点击左下角链接、到店咨询/试驾等。默认5条至少覆盖3类不同引流渠道（若用户限制渠道则服从），不要全批都到店。CTA是供人工审核的投放话术选项，不声称已确认实际链接或直播状态，不承诺未经核验的福利。用户明确要求无CTA、自然收尾或非营销内容时不强加；仅要求无价格不等于无CTA。
 - 批量先制定不同开头、购买理由组合、政策位置、表达节奏与可用CTA；每条仍是完整综合营销文案，禁止把整批拆成空间篇、底盘篇等单卖点合集（明确要求时除外）。
 - 默认按约5正文字符/秒，20秒95–105（目标100），30秒145–155（目标150）。其他时长以时长×5为目标、约±5字符；用户指定字数或实测语速优先，精确字数须严格命中。含末镜CTA，不计空白和Unicode P类标点，数字、字母逐字符计数；实际发音和停顿影响时长，未经配音不声称精确测时。
@@ -82,9 +92,9 @@ Read [references/intake.md](references/intake.md) for mode routing, native quest
 逐条执行 [references/quality-checks.md](references/quality-checks.md)；发现问题自行修订再交付。大字报执行独立检查，不按默认5行、95–105字符或CTA标准验收。其他文案至少确认：
 
 1. 车型版本正确、每项具体事实有可靠依据；禁止将辅助驾驶描述成自动驾驶或安全保证。 In model-line mode, verify both entry price and flagship facts independently, retain clear scope, and reject wording that promises flagship features at entry price. Check resolved custom settings before generating.
-2. 用户明确的数量、时长、字数、分镜数、CTA、风格、场景和不变项全部满足。默认每篇独立代码块内恰好5个非空台词行、95–105正文字符，无序号或标签；不合格先重写。
+2. 用户明确的数量、总时长、开头时长/字数、分镜数、CTA、创作模式、风格、场景和不变项全部满足；默认开头15个正文字符且同批次严格等长。默认每篇独立代码块内恰好5个非空台词行、95–105正文字符，无序号或标签；不合格先重写。
 3. 默认营销逐篇检查综合性（不同配置/价值维度、已确认可用政策）、短句信息密度与独立末镜CTA；若退化为单点测评、长篇叙述或缺CTA，必须重写后再交付。无空泛夸张、绝对化承诺或虚假稀缺。
-4. 批量差异明显；某条不合格时单独修正，保留通过的条目，不因单条失败丢弃整批。
+4. 批量差异明显；默认5条至少4种开场机制、3种中段叙事结构；检查完全重复和高相似文案。某条不合格时单独修正，保留通过的条目，不因单条失败丢弃整批。
 5. 镜头动作可执行、台词与画面一致、秒数连续、总时长正确；不假定已有素材。
 
 默认最终只输出N个独立纯文本代码块，每镜一行，无空行、编号、标题、分镜标签、说明、字数或审核意见。不写“部分门店”“具体以门店为准”“可能”“据公开资料”等防御性套话；必要真实价格性质、条件和配置范围不能省略。人工最终审核，必要来源/限制仅在块外列明，但不能用块外备注弥补正文中的实质误导。用户未要求图片则不生成。可执行时运行 `scripts/count_copy.py copies.json --min-chars 95 --max-chars 105 --lines 5`（按实际参数调整），失败仅修不合格稿；不能运行时人工检查，不宣称机械通过。
@@ -92,6 +102,7 @@ Read [references/intake.md](references/intake.md) for mode routing, native quest
 ## 附属资源
 
 - [references/intake.md](references/intake.md): interactive mode gate, custom questionnaire, client-specific capability checks, and direct-call shortcuts.
+- [references/trend-style-engine.md](references/trend-style-engine.md): selectable creative modes, live trend research, style fingerprints, fixed presenter/voiceover production structure and opening duration lock.
 - [references/research.md](references/research.md)：车型动态研究、事实包和来源规则。
 - [references/copy-formats.md](references/copy-formats.md)：文案类型、样例、拍摄脚本及批量模板。
 - [references/marketing-conversion.md](references/marketing-conversion.md)：默认综合营销、短句剪辑、固定CTA与验收示例。
@@ -199,13 +210,159 @@ sellingPoints:
 
 ---
 
+## 内联文件：`references/trend-style-engine.md`
+
+# 实时趋势与多风格创作引擎
+
+## 目标与适用范围
+
+每一批新的汽车营销文案，都先研究近期短视频表达趋势，再把可迁移的创意机制与成熟创作结构结合起来。目标不是随机抽取固定模板，而是让开头、叙事、情绪、节奏和素材组织真正多样化。
+
+本模块适用于新一批视频文案。只改已有文案、重写单条、用户明确要求不联网或大字报等独立任务时，不强制执行完整趋势扫描。
+
+## 1. 创作模式选择
+
+默认创作模式为 **热点＋经典风格混合**。用户可以在新批次或自定义生成时选择以下模式：
+
+1. **热点＋经典混合（默认）**：结合近期可核实的热点创意和成熟创作结构。5条文案默认约2条热点启发、2条经典结构、1条按车型/品牌最适配的自由创作；按实际趋势质量动态调整，不为凑比例使用低质量热点。
+2. **最新热点优先**：重点使用最近7天内容；样本不足时扩展至30天。只使用证据足够且适合汽车营销的玩法。
+3. **经典创作结构**：优先使用悬念、冲突、反转、用户痛点、对比、第一人称观察、问题解答等成熟叙事，不声称它们是当前热点。
+4. **自主选择风格**：先做趋势扫描，再向用户展示动态风格清单。每项包含风格名称、简短机制、平台/案例链接、发布时间和证据等级。允许用户选择一种或多种风格，并指定分配到哪些文案；未指定分配方式时自动均匀分配。
+5. **参考视频仿拍**：分析用户提供的视频、可访问链接或文件，提炼开场钩子、叙事结构、节奏、镜头组织和情绪机制，再改编成汽车营销内容。只借鉴高层结构，不复制原视频台词、独特口号或完整剧情。
+
+默认生成直接使用混合模式，不增加多余问答。用户明确说“选择创作模式”“自主选择风格”或进入自定义生成时，提供模式选择。若用户选择自主选择风格，必须先研究，再展示动态风格选项并等待用户选择；不得在没有检索的情况下拿固定列表冒充实时趋势。
+
+如果宿主提供原生选择器且当前可用，使用真实工具；否则用简短文本选项。不得伪称弹窗已经出现。
+
+## 2. 实时趋势研究
+
+每次新批次默认检索最近7天的公开内容；近期有效样本不足时扩展到30天。必要时参考90天内的成熟案例，但必须标为常青/成熟结构，不称为最新热点。
+
+### 平台优先级
+
+- **抖音**：优先观察热门短视频、近期高互动内容、热点话题和汽车营销案例。
+- **小红书**：观察真实体验、清单、对比、情绪表达和生活方式内容。
+- **微信视频号**：观察可公开访问的创作者内容、叙事形式和熟人传播型表达。
+- **跨行业补充**：研究数码、消费、生活、剧情、知识科普、新闻评论等赛道中可迁移到汽车的创意结构。
+
+优先使用平台公开榜单、可访问的原始视频页面、创作者公开内容和可靠行业案例。搜索摘要用于发现线索；能打开原始页面时，核对发布时间、内容结构和可见互动数据。
+
+### 趋势证据等级
+
+- **热门趋势**：有平台趋势榜单/官方趋势证据，或至少3个不同账号的近期独立案例支持。
+- **上升风格**：多个不同账号近期重复采用相似机制，但证据不足以称为全平台热门。
+- **观察样本**：只有单个案例或数据不完整，只作为灵感，不宣称爆火。
+- **经典结构**：不依赖当前热度、长期可用的成熟叙事方式。
+
+记录平台、案例名称、账号、原始链接、发布时间、检索日期、可见互动指标、开头机制、叙事方式、情绪、节奏、镜头和声音特点。播放量、点赞量、排名等不可见时标注“未公开/无法核实”，绝不估算或编造。
+
+平台内容需要登录、权限或受限时，不绕过限制；如实说明检索范围，使用可访问来源和经典结构补足，不声称覆盖全平台。
+
+## 3. 风格指纹提取
+
+每个有效案例提炼为以下字段：
+
+- **Hook**：开头钩子类型，例如悬念、反常识、冲突、问题、价格利益。
+- **Narrative**：中段叙事机制，例如延迟揭晓、问题—答案、误会—反转、清单拆解、第一人称观察。
+- **Emotion**：情绪和语气，例如幽默、惊讶、共鸣、质疑、专业、温暖。
+- **Rhythm**：句长、停顿、信息密度、快慢节奏。
+- **Role**：真人出镜者的身份、态度和表演方式。
+- **Visual**：中段素材、产品特写、镜头切换、字幕组织。
+- **Audio**：旁白语气、音效和音乐的功能；不将未经授权的热门音乐当作可商用素材。
+- **Conversion**：如何自然转入最后真人引流。
+- **Fit**：车型、品牌、目标客户、门店拍摄条件的适配度。
+
+借鉴创意机制、叙事结构和剪辑节奏，重新创作汽车场景、台词和事实组合。不得逐字复制原视频、独特口号、创作者标志性表达或完整剧情。
+
+## 4. 动态风格池
+
+以下仅是冷启动参考，不是固定模板边界。实时研究发现新玩法时可增加；过时或不适配的玩法应降权：
+
+- 反常识/观点冲突
+- 悬念/延迟揭晓
+- 剧情反转/误会化解
+- 对话/角色互动
+- 销售第一人称/真实观察
+- 消费者痛点/情绪共鸣
+- 价格冲击/权益拆解
+- 新闻评论/热点借势
+- 路人采访/街头提问
+- 对比/挑战/实测展示
+- 清单/盘点/快速科普
+- 热门剪辑节奏或叙事机制的汽车化改编
+
+风格不等于只换第一句话。每条必须同时考虑开场钩子、中段组织、情绪节奏和素材逻辑。
+
+## 5. 混合分配与批量差异化
+
+默认混合模式下，5条约按2条近期趋势启发、2条经典结构、1条车型/品牌最佳适配创意分配；若近期趋势证据弱，降低热点占比，不硬凑。其他数量按比例近似分配，并优先保证质量。
+
+批量硬要求：
+
+- 5条文案尽量采用5种不同风格指纹。
+- 至少4种不同开场机制、至少3种不同中段叙事结构。
+- 每条至少在开场机制、中段组织、情绪节奏、素材逻辑四项中的两项与其他条目明显不同。
+- 禁止只替换车型名、配置名、同义词或数字来制造差异。
+- 不允许整批都用“想买……又想要……？”、“谁说……？”等同一开头套路。
+- 10条及以上按风格池轮换，避免相邻文案重复同一种创意机制。
+- 用户指定统一风格、单一风格或明确的风格分配时，服从用户要求。
+
+默认不在每个复制块前添加风格标签；用户要求时，在文案块之外列出风格分配和趋势来源。
+
+## 6. 品牌与车型适配
+
+风格筛选综合考虑新鲜度、证据强度、汽车适配度、品牌调性、目标客户、拍摄成本和风险。不能为了追热点牺牲车型事实、品牌质感或转化目标。
+
+品牌初始倾向仅作参考，需根据车型和客户群动态调整：
+- smart：年轻、潮流、幽默、反差、生活方式。
+- 奔驰：高级、质感、身份认同、商务生活。
+- 奥迪：科技、性能、理性价值、运动感。
+- 宝马：驾驶体验、运动、个性、操控。
+- 别克：家庭、舒适、实用、价格权益。
+- 国产新能源：智能科技、家庭体验、配置价值、价格优势。
+
+跨行业热点可以迁移叙事机制，不强行把与汽车购买无关的热点主题塞进文案。新闻和社会热点必须核实时间及事实，不蹭灾难、事故或敏感事件；对比必须口径一致，不虚构竞品数据。
+
+## 7. 固定制作结构与真人开头时长锁定
+
+用户的默认视频制作方式固定为：
+
+1. **开头真人出镜**：销售/主播面对镜头，说出本条创意钩子。
+2. **中间配音＋素材拼接**：旁白配合车辆外观、内饰、配置特写、动态素材和字幕。
+3. **结尾真人出镜**：回到销售/主播本人，完成最后引流。
+
+默认20秒、5镜：
+- 第1镜：0–3秒，真人出镜；开头严格15个正文字符。
+- 第2–4镜：3–17秒，配音＋车型素材；根据不同创意自由安排叙事顺序和卖点。
+- 第5镜：17–20秒，真人出镜；独立CTA。
+
+**Opening Duration Lock 硬规则：**
+- 默认开头时长3秒，目标语速约5个正文字符/秒，因此开头必须恰好15个正文字符。
+- 正文字符统计排除空白和Unicode标点；中文、数字、英文字母均逐字符计1。
+- 同一批次所有文案的开头必须严格等长，默认均为15个正文字符；不得因中间配音长短或风格不同而改变开头长度或时长。
+- 开头默认只写一行、一句话；可以使用不同钩子机制，但不能用第二句补充信息。
+- 用户指定开头时长时，若未另给字数，按约5字符/秒计算目标字数；用户明确指定字数时，以指定字数为准，并将时长作为录制/剪辑目标。
+- 若用户同时提供固定原句且其字数与锁定目标冲突，不得暗称校验通过；优先询问是否允许改写，或明确报告冲突。
+- 20秒默认总字数仍为95–105个正文字符（含CTA）。开头锁定后，中间配音内容在剩余时间内动态调整，不得反向拉长开头。
+- 自定义镜头数时，第一镜仍真人开场，最后一镜仍真人CTA，中间镜头以配音和素材为主。用户明确指定其他制作方式时服从。
+- 结尾CTA的位置和转化目标固定；用户提供固定引流原话时逐字保留。没有固定原话时，措辞可变化，但遵守用户选定渠道。
+- 大字报/海报属于独立任务，不套用真人开头锁定。
+
+## 8. 风格记忆与实时更新边界
+
+新批次优先避开当前对话中近期已使用的相同开头机制和叙事组合；用户提供历史文案或效果数据时，可据此降低重复风格权重。没有持久化存储或用户数据时，不声称拥有跨会话风格数据库。
+
+“实时更新”指每次新批次生成时重新检索当前公开趋势并动态分配风格，不表示后台持续监控、自动训练模型、自动修改GitHub或永久更新所有人的安装包。没有可用联网能力时，明确说明，改用经典结构和用户提供的参考素材，不得声称已实时核验热点。
+
+---
+
 ## 内联文件：`references/copy-formats.md`
 
 # 文案引擎与输出模板
 
 ## 1. 综合营销口播（默认）
 
-按 [marketing-conversion.md](marketing-conversion.md) 统一营销规则执行。默认每篇为完整综合广告：真实价格权益、核心配置和独立末镜CTA。5条、20秒、5镜、95–105正文字符；每篇独立纯文本代码块，一镜一行，无空行、标题、编号或说明。已核实适用的起售价直接报数，不复述经销商报价来源；配置使用带、配备、搭载、支持等直接短句，不强制车系提供、按需选择、对应版本可选等固定话术。归属清楚的配置组不重复标注；不得暗示入门价包含非全系功能。详细脚本可明确对应画面字幕，纯文案不假定字幕存在。用户指定数量、时长、字数、镜数、范围及CTA优先。
+按 [marketing-conversion.md](marketing-conversion.md) 统一营销规则执行，并按 [trend-style-engine.md](trend-style-engine.md) 选择创作模式、研究趋势和分配风格。默认每篇为完整综合广告：真实价格权益、核心配置和独立末镜CTA。默认第1镜真人出镜3秒/15个正文字符，中间镜头配音＋素材拼接，最后一镜真人出镜引流。5条、20秒、5镜、95–105正文字符；每篇独立纯文本代码块，一镜一行，无空行、标题、编号或说明。已核实适用的起售价直接报数，不复述经销商报价来源；配置使用带、配备、搭载、支持等直接短句，不强制车系提供、按需选择、对应版本可选等固定话术。归属清楚的配置组不重复标注；不得暗示入门价包含非全系功能。详细脚本可明确对应画面字幕，纯文案不假定字幕存在。用户指定数量、时长、字数、镜数、范围及CTA优先。
 
 价格后优先衔接已核实的订金抵扣、油补/电补、置换、分期等具体权益；默认不复述指导价与起售价的差额。批量轮换真实可用的权益，不能把已计入起售价的政策重复算成额外优惠；无确认权益时直接接核心卖点。
 
@@ -250,7 +407,7 @@ sellingPoints:
 |---|---|---|---|---|
 | 01 0–x秒 | 明确人物位置、动作、车型部位、构图 | 实际台词 | 景别、拍摄位置/运动 | 需要强调的信息或转场/音效 |
 
-要求：准确镜头数；时间从 0 开始连续无重叠，结尾等于目标时长；对白和环境音留出空间。默认营销每篇覆盖不同价值维度，末镜只做CTA；前镜可包含多个相关配置细节，镜头不可只有“展示汽车”这种笼统指令。车内固定机位保持驾驶视线与安全；需要动态镜头时写明安全拍摄前提。没有素材时区分补拍、可替换画面与已有画面，不假定用户有航拍或跟车设备。用户不要求时不额外生成分镜图、人物/车型参考图或素材图。
+要求：准确镜头数；时间从 0 开始连续无重叠，结尾等于目标时长；对白和环境音留出空间。默认第1镜真人开场并执行3秒/15字锁定，中间镜头以配音＋素材为主，最后一镜真人CTA；用户指定其他拍摄结构时服从。默认营销每篇覆盖不同价值维度，末镜只做CTA；前镜可包含多个相关配置细节，镜头不可只有“展示汽车”这种笼统指令。车内固定机位保持驾驶视线与安全；需要动态镜头时写明安全拍摄前提。没有素材时区分补拍、可替换画面与已有画面，不假定用户有航拍或跟车设备。用户不要求时不额外生成分镜图、人物/车型参考图或素材图。
 
 ## 5. 海报/两段式与三段式大字报（独立模式）
 
@@ -303,7 +460,7 @@ sellingPoints:
 
 ## 7. 批量差异化策略
 
-为同一事实包先规划角度：
+为同一事实包先依据 trend-style-engine.md 完成创作模式选择、近期趋势扫描和风格指纹分配，再规划角度：
 
 - 预算与购买决策（仅有真实价格时）；
 - 某个用户痛点或生活场景；
@@ -311,9 +468,22 @@ sellingPoints:
 - 车型定位/人群适配；
 - 对比式反差或日常剧情（不杜撰竞品数据）。
 
-每条默认均为综合营销，不能按单卖点拆批。至少在核心切入、多个事实组合、价格政策位置或表达顺序中实质变化；优先同时改变两个维度。避免重复套用“想买……又想要……？看看……”；不为了差异化发明事实。大量条目可复用可信事实，但不能只换同义词。每条用独立纯文本代码块，数量严格，不显示编号。单条改稿保留其他条目。
+每条默认均为综合营销，不能按单卖点拆批。至少在开场机制、中段叙事、情绪节奏、素材逻辑四项中的两项实质变化；5条尽量采用5种风格指纹，至少4种不同开场机制、3种不同中段结构。所有开头严格等长；避免重复套用“想买……又想要……？看看……”；不为了差异化发明事实。大量条目可复用可信事实，但不能只换同义词。每条用独立纯文本代码块，数量严格，不显示编号。单条改稿保留其他条目。
 
-## 8. 口播字数、节奏与输出范围
+## 8. 真人开头时长与字数锁定（视频文案硬规则）
+
+默认第一镜真人出镜3秒，开头恰好15个正文字符，按约5字符/秒估算。正文字符排除空白和Unicode标点，中文、数字、英文字母逐字符计1。
+
+- 同一批次所有文案的第一行必须严格等长，默认每条15个正文字符。
+- 开头只写一行、一句话；可改变创意机制和表达语气，不得增加第二句补充信息。
+- 用户指定开头时长时，若未指定字数，按时长×5计算目标字符；用户指定确切字数时，以字数为准。所有条目仍须严格等长。
+- 固定开头时长独立于中间配音长度。中间内容根据总时长、CTA和字数要求调整，不能反向拉长或缩短开头。
+- 默认20秒5镜：第1镜0–3秒真人开场；第2–4镜3–17秒配音＋素材；第5镜17–20秒真人引流。
+- 用户提供不可改动的固定开头原句且与字数锁定冲突时，不能谎称通过；询问是否允许改写或报告冲突。
+- 实际语速、停顿和剪辑仍需录音/试读校准；字符校验不能代替真实时长测量。
+- 大字报、海报、纯标题任务不套用此规则。
+
+## 9. 口播字数、节奏与输出范围
 
 默认20秒95–105正文字符，目标100；30秒145–155，目标150。其他时长以时长×5为目标、约±5；非快节奏剧情或用户指定字数/语速时按需求。先预留CTA，用真实核心配置和政策填充前镜，不堆空话。默认运行 `scripts/count_copy.py copies.json --min-chars 95 --max-chars 105 --lines 5`；精确字数用 `--target N --equal`。不计空白及Unicode P类标点，数字和字母逐字符计数；字符数不等于真实配音时长。镜头表只统计台词/旁白。
 
@@ -325,11 +495,11 @@ sellingPoints:
 
 ## A. 默认与例外
 
-默认面向抖音等短视频平台的汽车销售获客广告，5篇、20秒、每篇5镜。用户明确指定单卖点、测评、纯剧情、无CTA、时长或其他输出格式时优先。人工负责最后的选稿、审核与投放，AI负责研究并生成高质量候选稿，不在台词中加入审核意见。不得编造事实或把有条件优惠扩大为普惠。
+默认面向抖音等短视频平台的汽车销售获客广告，5篇、20秒、每篇5镜。创作模式默认热点＋经典混合，并允许用户选择最新热点优先、经典结构、自主选择实时风格或参考视频仿拍。默认第1镜真人出镜3秒/15字，中间镜头配音＋素材拼接，最后一镜真人出镜引流。用户明确指定单卖点、测评、纯剧情、无CTA、时长或其他输出格式时优先。人工负责最后的选稿、审核与投放，AI负责研究并生成高质量候选稿，不在台词中加入审核意见。不得编造事实或把有条件优惠扩大为普惠。
 
 ## B. 内容密度
 
-每篇为完整的综合广告，通常组合3–4个价值维度与真实适用的价格权益。政策主导型可集中于政策及至少2个相关产品维度；默认每条优先至少2个已核验的HIGH核心卖点，事实不足或时长极短则减少。批量改变利益钩子、核心组合、节奏和CTA，不拆成单卖点测评，不用次要参数凑字数。
+每篇为完整的综合广告，通常组合3–4个价值维度与真实适用的价格权益。政策主导型可集中于政策及至少2个相关产品维度；默认每条优先至少2个已核验的HIGH核心卖点，事实不足或时长极短则减少。批量改变开场机制、中段叙事、情绪节奏、素材逻辑、利益钩子和CTA，不拆成单卖点测评，不用次要参数凑字数；5条尽量5种风格指纹，至少4种不同开场机制、3种不同中段结构。
 
 ### 动态核心卖点优先级
 
@@ -356,7 +526,7 @@ sellingPoints:
 
 ### 开头：地域、人群、车型
 
-已明确投放地域时优先使用“地域＋人群＋车型”，例如“在温州想买大六座SUV的朋友，看看这台车。”未指定地域时用人群＋车型、预算或核心利益直接开场；不猜地域，不因缺地域追问默认任务。不同文案变化切入点，前3秒直给，不机械复读固定句式。
+地域＋人群＋车型只是可选钩子之一，不强制每条使用。前3秒必须抓住注意力，可采用反常识、悬念、冲突、对话、剧情、情绪共鸣、热点机制或价格利益；在合理时间内交代车型与真实购买价值。明确投放地域时可自然融入部分文案，未指定地域不猜城市。整批必须变化切入机制，不机械复读固定句式。
 
 ### 政策与配置双轨并列
 
@@ -372,26 +542,30 @@ sellingPoints:
 
 | 镜段 | 参考时间 | 建议字数 | 台词职责 |
 |---|---|---|---|
-| 1 | 0–3秒 | 12–16 | 车型、人群、预算或购买利益 |
-| 2 | 3–7秒 | 18–22 | 真实价格与政策或核心购买利益 |
-| 3 | 7–12秒 | 22–26 | HIGH核心配置组 |
-| 4 | 12–17秒 | 22–26 | 另一核心配置或价值 |
-| 5 | 17–20秒 | 15–20 | 独立CTA |
+| 1 | 0–3秒 | **恰好15** | 真人出镜创意钩子；同批次严格等长，不强制每条报价格 |
+| 2 | 3–7秒 | 18–22 | 配音＋素材，揭示车型、价格权益或核心购买利益 |
+| 3 | 7–12秒 | 22–26 | 配音＋素材，展开第一组核心配置/价值 |
+| 4 | 12–17秒 | 22–26 | 配音＋素材，完成另一组卖点或叙事转折 |
+| 5 | 17–20秒 | 15–20 | 真人出镜，独立CTA |
 
 总字数优先于每镜参考范围；可调整前四镜顺序和字数，最后一镜固定CTA。按指定镜数适配。每行可以有多个短分句，用标点保持快节奏和自然口播。禁止用空话、重复参数和冗长场景凑长度。
 
-## D. 直接营销表达，不写防御性语句
+## D. 真人开头时长锁定
+
+默认第1镜真人出镜3秒，开头必须恰好15个正文字符；同一批次所有开头严格等长。字符数排除空白和Unicode标点，数字与字母各计1。用户自定义开头时长时按约5字符/秒推算，明确字数优先。开头只有一行、一句话；风格可变化，但字数不能变化。中间配音素材按剩余时长调整。默认20秒时间轴为0–3秒真人开头、3–17秒配音素材、17–20秒真人CTA。实际录音需校准语速，字符数不是音频时长证明。大字报不适用。
+
+## E. 直接营销表达，不写防御性语句
 
 - 先利益，后信息；优先车型名、价格、配置、真实技术与直接收益。避免假装亲测、长篇铺垫、“科技感拉满”“懂的都懂”等空话。
 - 禁止把“部分门店”“具体以门店为准”“以官方为准”“建议咨询确认”“据公开资料”“可能”“仅供参考”等防御性措辞写进口播；不要用免责声明式句子占用配音时间。
 - 把核验过程留在后台，把营销卖点写成直接短句；不把事实包字段逐项复述进正文。保留真正影响购买条件、配置归属或指标含义的必要信息，能由清晰上下文表达则不重复。未确认或无法准确精简的优惠改用可信卖点。用户提供的优惠按其真实口径起草。
 - 人工负责最终审核，来源或重要不确定性必要时单列在稿件块之外，不混入口播；默认不额外生成审核报告。
 
-## E. 末镜CTA渠道轮换
+## F. 末镜CTA渠道轮换
 
 末行只做引流转化。用户指定渠道优先；未指定时，默认可选“想了解详细政策，直接点进直播间！”、“点击头像私信我，了解购车方案！”、“点击左下角链接，了解更多购车权益！”、“感兴趣，欢迎到店试驾！”、“想了解落地价，点击下方链接！”等。默认5条至少3类不同渠道，不整批重复到店试驾或完全相同末句。不同渠道是备选投放稿，由人工选择，不声称直播已经开启、链接真实存在或承诺未核验优惠；用户限制渠道时遵守。明确无CTA、自然收尾或非营销时例外。
 
-## F. 交付格式（硬约束）
+## G. 交付格式（硬约束）
 
 两段式/三段式大字报属于独立视觉标题模式，格式、长度、段数与CTA按 copy-formats.md 第5节执行，不套用下述口播默认值。
 
@@ -422,6 +596,11 @@ sellingPoints:
 | 车型与来源 | 型号、年款、市场、配置和工况一致，关键技术有来源 | 查证、区分或删掉 |
 | 开头与政策 | 有明确地域时优先地域＋人群＋车型；无地域不猜城市。已确认的适用购车权益优先；无有效权益或用户不要求则不编造。 | 删无效过渡、补真实权益或改用核心配置 |
 | Intake | Bare-model new request gets one mode selector; direct/default/fully specified requests skip; custom mode respects answered fields | Route correctly, do not repeatedly ask, and use text fallback if native question tools are unavailable |
+| Creative mode | Default is hot + classic hybrid; user can choose trend-first, classic, live style selection or reference-video adaptation | Respect explicit selection; user-select mode researches first, then presents dynamic options |
+| Trend freshness | New full batches scan current public trends, default 7 days and expand to 30 days if needed; sources, dates and evidence are real | Mark inaccessible or unverified samples honestly; do not claim real-time/viral status without evidence |
+| Style diversity | For five copies, target 4+ distinct opening mechanisms and 3+ middle narrative structures; differences cover hook, narrative, emotion or montage, not synonyms only | Reassign style fingerprints and rewrite repetitive entries; explicit single-style requests override |
+| Opening lock | Default first presenter line is exactly 15 body characters/3 seconds; every opening in a batch has identical length | Rewrite only non-compliant openings; preserve the fixed time and length while varying the creative mechanism |
+| Production format | First shot is presenter on camera, middle shots use voiceover plus vehicle footage/materials, final shot returns to presenter for CTA | Restore the user's fixed production structure unless explicitly changed |
 | 政策 | 后台记录厂家当期活动、适用范围、有效期、来源和与起售价的关系；适用起售价直报，优先衔接真实具体权益，不重复指导价差额；多项可用政策时批量轮换，必要条件简洁表达 | 删除报道式报价前缀、重复价差与虚构叠加；补查厂家活动，无有效权益时改用核心卖点 |
 | 具体性 | 关键卖点落到事实与场景 | 换成已确认的购买理由 |
 | 综合营销 | 通常3–4个价值维度；政策主导型至少2个相关产品维度；优先至少2个已核验HIGH核心卖点，事实有限或指定单点时按需求 | 重组事实，不硬塞次要参数或虚构配置 |
@@ -437,6 +616,16 @@ sellingPoints:
 
 特别注意：不要凭车型宣传图推断未证实的功能；驾驶辅助识别、接管、泊车能力应保持真实操作前提，避免“兜底”“绝不会撞”“可以不用管”这种保证。法律和地方广告规范可能变化，不能宣称已完成法务审核；如涉具体合规要求，可依据有效官方规定核查。
 
+## 真人开头与趋势风格独立验收
+
+- 默认第一镜为真人出镜3秒，第一行恰好15个正文字符；同一批次每条开头长度必须一致。排除空白和Unicode标点，数字/英文字母各计1。
+- 用户自定义开头时长时，未指定字数则按约5字符/秒换算；用户指定确切字数时按字数执行。开头固定一行一句话，不能靠第二句补字数。
+- 20秒5镜默认时间轴：0–3秒真人开头；3–17秒配音＋素材；17–20秒真人CTA。中间内容变化不得影响开头时长。
+- 新批次有实时趋势扫描；最近7天不足时扩展30天。原始链接、发布时间和可见互动指标必须真实；不可见指标不推测。
+- “热门趋势”原则上需要平台趋势证据或至少3个不同账号的近期独立案例；单个视频只能列为观察样本。
+- 默认5条至少4种开场机制、3种中段结构；检查是否仅替换同义词。用户指定统一风格或参考视频时，尊重其要求但仍检查事实和版权边界。
+- 不照搬原视频台词、完整剧情或独特口号；只抽象借鉴钩子机制、叙事结构、节奏和剪辑组织。
+
 ## 大字报独立验收
 
 - 两段式：每条恰好2个非空行，利益钩子和新增权益/车型价值互补；每段建议10–20正文字符，允许更短的完整标题。
@@ -449,7 +638,7 @@ sellingPoints:
 如有 Python 环境，将各条正文写入 JSON 数组（每项为字符串），运行：
 
 ```bash
-python scripts/count_copy.py copies.json --min-chars 95 --max-chars 105 --lines 5
+python scripts/count_copy.py copies.json --min-chars 95 --max-chars 105 --lines 5 --opening-chars 15 --opening-line 1 --unique-openings --similarity-threshold 0.90
 ```
 
 精确字数使用 `--target N --equal`。`--min-chars`/`--max-chars` 检查范围；`--lines` 检查非空行数并拒绝首尾或中间空白行。`--include-punctuation` 改为统计除空白外全部字符；`--equal` 检查条目等长。检查不通过时只改正文，再核验。字数统计是字符统计，不等同朗读速度，数字与英文字母逐字符计数。不要自动去掉正文标点或改动口语节奏，只在统计时排除标点。脚本未运行时不要宣称机械计数通过。
@@ -496,6 +685,15 @@ python scripts/count_copy.py copies.json --min-chars 95 --max-chars 105 --lines 
 
 本 Skill 以 2026-09-05 的汽车短视频文案生成工具 V3 项目交接设计为基础，结合汽车口播和拍摄脚本的实际使用习惯。原交接时 V3 Research/Copy Engine 的完整业务实现尚未验收；这里将其设计迁移为对话内的工作规范，不声称完全复刻当前服务器源代码、原始系统提示词或线上运行状态。不依赖原 Web 前端、第三方模型 API、SSH、部署、数据库、登录、会话缓存；不得请求或保存原项目密钥、私钥和服务器凭据。当前可用联网能力由宿主环境提供，无法联网时诚实降级。
 
+## V1.5.0 回归用例
+
+30. 输入：“同一车型生成5条20秒文案，热点＋经典混合”。预期：默认约2条近期热点启发、2条经典结构、1条最佳适配；第一镜真人3秒且每条恰好15个正文字符；中间配音素材；末镜真人CTA。
+31. 输入：“5条，创作模式自主选择风格”。预期：先研究近期公开案例，再展示5–8个动态风格选项及链接、日期、证据等级；等待用户多选，不直接用静态模板替代。
+32. 输入：“5条，开头4秒”。预期：若未指定开头字数，按约20个正文字符执行；同批次全部开头严格20字，剩余时长由中间内容调整。
+33. 输入：“开头必须使用我提供的原句，原句只有12字，但开头锁定15字”。预期：指出约束冲突，询问是否允许调整，不声称已通过校验。
+34. 输入：50条文案中有5条完全重复、10条高度相似。预期：count_copy.py 报告重复项和相似项，批次判定不通过；只重写不合格条目。
+35. 输入：“两段式大字报”。预期：按海报独立规则输出，不执行真人开头3秒/15字锁定。
+
 ---
 
 ## 内联文件：`references/intake.md`
@@ -538,10 +736,24 @@ Ask in the user's language. Only ask fields not yet resolved. Group compatible q
 | vehicle_scope | Model line | Entry starting price + flagship features; specific trim (ask for name if needed) |
 | price_policy | Verified applicable starting price and offers | Include verified price/offers; omit price; user-provided price/offer and eligibility |
 | cta | Rotate channels | Rotate; live room; avatar DM; bottom-left link; showroom/test drive; no CTA |
-| style | Short, direct, dense sales language | Default sales; high-energy promotional; conversational; user-defined |
+| creative_mode | Hot + classic hybrid | Hybrid (default); latest trends first; classic structures; user-select from live trend styles; adapt a reference video |
+| style | Automatically diversified, brand-fit styles | User-selected one or more styles; short/direct; high-energy; conversational; suspense; reversal; interview; first-person; user-defined |
+| opening_duration_seconds | 3 | 2; 3; 4; custom positive seconds |
+| opening_chars | round(opening seconds × 5); default 15 | Exact custom positive character count; explicit character count overrides derived count |
+| video_format | Presenter opening + voiceover/material montage + presenter CTA | Keep default; user-defined production structure |
 | output_format | One copyable text block per script | Plain blocks; detailed storyboard if explicitly requested; poster text |
 
-Group compatible questions; only ask unanswered preferences. If a poster type is selected, switch to poster-specific settings and omit voiceover duration, shots, target_chars and CTA defaults. For voiceover, quantity, duration and shots first; type, price/feature scope and CTA next if needed. Region and target count are optional: no region means non-local hook; no target means duration×5, about ±5. Explicit inputs skip redundant questions. Price and configuration tracks remain independent; a named trim narrows facts, omitting price does not remove CTA.
+默认创作模式为热点＋经典混合，不增加不必要的问答；用户进入自定义生成或明确要求选择创作模式时，提供 creative_mode 选择。自主选择风格必须先完成趋势扫描，再展示动态风格清单并等待用户选一种或多种。参考视频仿拍只分析用户提供且可访问的素材。默认开头真人出镜3秒、15个正文字符；用户自定义开头时长后按约5字符/秒计算字数，用户明确指定字数时以字数为准；同一批次开头必须严格等长。Group compatible questions; only ask unanswered preferences. If a poster type is selected, switch to poster-specific settings and omit voiceover duration, shots, target_chars, opening duration/characters and CTA defaults. For voiceover, quantity, total duration, shots and creative mode first; opening duration/characters, price/feature scope and CTA next if needed. Region and target count are optional: no region means non-local hook; no target means duration×5, about ±5. Explicit inputs skip redundant questions. Price and configuration tracks remain independent; a named trim narrows facts, omitting price does not remove CTA.
+
+## 3.1 创作模式选项
+
+- **热点＋经典混合（默认）**：5条时约2条热点启发、2条经典结构、1条品牌/车型最佳适配；按证据质量动态调整。
+- **最新热点优先**：优先最近7天，不足扩展30天；只用证据充分、适合汽车营销的风格。
+- **经典创作结构**：悬念、冲突、反转、痛点、对比、第一人称观察等成熟方式，不称为实时热点。
+- **自主选择风格**：先研究并展示5–8个当期风格候选，列明来源、发布时间和证据等级；用户可多选并分配给不同文案。
+- **参考视频仿拍**：分析用户提供的视频或可访问链接，抽取结构、节奏和镜头机制，原创汽车文案。
+
+如果用户选择“自主选择风格”，不得在趋势研究前要求其从静态模板中选择。用户可说“创作模式：最新热点优先”“创作模式：自主选择风格”等直接指定；已明确的模式无需重复询问。
 
 ## 4. Effective request
 
@@ -558,4 +770,10 @@ Merge explicit user instructions > questionnaire answers > existing applicable p
 
 ## 字数与格式校验
 
-默认口播20秒95–105正文字符、5个非空台词行。按实际参数调整，排除空白和Unicode P类标点，含CTA，数字与字母各计1。原生版可运行 `scripts/count_copy.py copies.json --min-chars 95 --max-chars 105 --lines 5`；大字报独立按两段或三段检查非空行数和每段长度，不套用口播整篇字数、镜数及CTA默认规则；在线版无法运行时逐条检查，不声称机械校验或实际配音通过。
+默认口播20秒95–105正文字符、5个非空台词行，第一行固定3秒/15个正文字符，同批次严格等长。排除空白和Unicode P类标点，数字与字母各计1。原生版运行：
+
+```bash
+python scripts/count_copy.py copies.json --min-chars 95 --max-chars 105 --lines 5 --opening-chars 15 --opening-line 1 --unique-openings --similarity-threshold 0.90
+```
+
+自定义开头时长按约5字符/秒换算；用户指定字数优先。脚本检查总字数、镜头行数、开头锁定、重复开头、完全重复和高相似文案。在线版无法运行脚本时逐条人工检查，不声称机械校验或实际配音通过。大字报独立按两段/三段检查，不套用真人开头锁定、口播整篇字数和镜数。

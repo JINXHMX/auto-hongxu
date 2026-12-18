@@ -36,10 +36,24 @@ Ask in the user's language. Only ask fields not yet resolved. Group compatible q
 | vehicle_scope | Model line | Entry starting price + flagship features; specific trim (ask for name if needed) |
 | price_policy | Verified applicable starting price and offers | Include verified price/offers; omit price; user-provided price/offer and eligibility |
 | cta | Rotate channels | Rotate; live room; avatar DM; bottom-left link; showroom/test drive; no CTA |
-| style | Short, direct, dense sales language | Default sales; high-energy promotional; conversational; user-defined |
+| creative_mode | Hot + classic hybrid | Hybrid (default); latest trends first; classic structures; user-select from live trend styles; adapt a reference video |
+| style | Automatically diversified, brand-fit styles | User-selected one or more styles; short/direct; high-energy; conversational; suspense; reversal; interview; first-person; user-defined |
+| opening_duration_seconds | 3 | 2; 3; 4; custom positive seconds |
+| opening_chars | round(opening seconds × 5); default 15 | Exact custom positive character count; explicit character count overrides derived count |
+| video_format | Presenter opening + voiceover/material montage + presenter CTA | Keep default; user-defined production structure |
 | output_format | One copyable text block per script | Plain blocks; detailed storyboard if explicitly requested; poster text |
 
-Group compatible questions; only ask unanswered preferences. If a poster type is selected, switch to poster-specific settings and omit voiceover duration, shots, target_chars and CTA defaults. For voiceover, quantity, duration and shots first; type, price/feature scope and CTA next if needed. Region and target count are optional: no region means non-local hook; no target means duration×5, about ±5. Explicit inputs skip redundant questions. Price and configuration tracks remain independent; a named trim narrows facts, omitting price does not remove CTA.
+默认创作模式为热点＋经典混合，不增加不必要的问答；用户进入自定义生成或明确要求选择创作模式时，提供 creative_mode 选择。自主选择风格必须先完成趋势扫描，再展示动态风格清单并等待用户选一种或多种。参考视频仿拍只分析用户提供且可访问的素材。默认开头真人出镜3秒、15个正文字符；用户自定义开头时长后按约5字符/秒计算字数，用户明确指定字数时以字数为准；同一批次开头必须严格等长。Group compatible questions; only ask unanswered preferences. If a poster type is selected, switch to poster-specific settings and omit voiceover duration, shots, target_chars, opening duration/characters and CTA defaults. For voiceover, quantity, total duration, shots and creative mode first; opening duration/characters, price/feature scope and CTA next if needed. Region and target count are optional: no region means non-local hook; no target means duration×5, about ±5. Explicit inputs skip redundant questions. Price and configuration tracks remain independent; a named trim narrows facts, omitting price does not remove CTA.
+
+## 3.1 创作模式选项
+
+- **热点＋经典混合（默认）**：5条时约2条热点启发、2条经典结构、1条品牌/车型最佳适配；按证据质量动态调整。
+- **最新热点优先**：优先最近7天，不足扩展30天；只用证据充分、适合汽车营销的风格。
+- **经典创作结构**：悬念、冲突、反转、痛点、对比、第一人称观察等成熟方式，不称为实时热点。
+- **自主选择风格**：先研究并展示5–8个当期风格候选，列明来源、发布时间和证据等级；用户可多选并分配给不同文案。
+- **参考视频仿拍**：分析用户提供的视频或可访问链接，抽取结构、节奏和镜头机制，原创汽车文案。
+
+如果用户选择“自主选择风格”，不得在趋势研究前要求其从静态模板中选择。用户可说“创作模式：最新热点优先”“创作模式：自主选择风格”等直接指定；已明确的模式无需重复询问。
 
 ## 4. Effective request
 
