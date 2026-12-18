@@ -7,6 +7,8 @@
 | 车型与来源 | 型号、年款、市场、配置和工况一致，关键技术有来源 | 查证、区分或删掉 |
 | 开头与政策 | 有明确地域时优先地域＋人群＋车型；无地域不猜城市。已确认的适用购车权益优先；无有效权益或用户不要求则不编造。 | 删无效过渡、补真实权益或改用核心配置 |
 | Intake | Bare-model new request gets one mode selector; direct/default/fully specified requests skip; custom mode respects answered fields | Route correctly, do not repeatedly ask, and use text fallback if native question tools are unavailable |
+| Custom intake UX | Every custom question includes concrete options and a recommended default; text fallback is staged in groups of up to 3 fields | Never emit naked question labels or premature confirmation requests; fill unanswered optional fields from defaults |
+| Mode separation | Generation mode (default/custom) is distinct from creative mode (hybrid/trend/classic/user-select/reference video) | Do not collapse the two selectors or omit creative-mode choices during custom generation |
 | Creative mode | Default is hot + classic hybrid; user can choose trend-first, classic, live style selection or reference-video adaptation | Respect explicit selection; user-select mode researches first, then presents dynamic options |
 | Trend freshness | New full batches scan current public trends, default 7 days and expand to 30 days if needed; sources, dates and evidence are real | Mark inaccessible or unverified samples honestly; do not claim real-time/viral status without evidence |
 | Style diversity | For five copies, target 4+ distinct opening mechanisms and 3+ middle narrative structures; differences cover hook, narrative, emotion or montage, not synonyms only | Reassign style fingerprints and rewrite repetitive entries; explicit single-style requests override |
@@ -95,6 +97,17 @@ python scripts/count_copy.py copies.json --min-chars 95 --max-chars 105 --lines 
 ## 迁移范围
 
 本 Skill 以 2026-09-05 的汽车短视频文案生成工具 V3 项目交接设计为基础，结合汽车口播和拍摄脚本的实际使用习惯。原交接时 V3 Research/Copy Engine 的完整业务实现尚未验收；这里将其设计迁移为对话内的工作规范，不声称完全复刻当前服务器源代码、原始系统提示词或线上运行状态。不依赖原 Web 前端、第三方模型 API、SSH、部署、数据库、登录、会话缓存；不得请求或保存原项目密钥、私钥和服务器凭据。当前可用联网能力由宿主环境提供，无法联网时诚实降级。
+
+## V1.5.1 交互修复验收
+
+36. 输入：“华境S 自定义生成”。预期：展示数量、总时长、镜头数的明确选项及推荐默认值，不得只输出三个问题标题。
+37. 用户回答：“5条、20秒、5镜”。预期：保留已回答参数，继续询问创作模式、真人开头时长和营销方向；每项均提供具体选项和默认值。
+38. 用户回答：“A、3秒、综合营销”。预期：继续询问尚未提供的CTA/地域/价格政策选项；默认值明确，不重复询问前两轮参数。
+39. 用户回答：“10条，其余默认”。预期：数量为10，其他未回答可选字段自动采用默认值，不再要求确认参数。
+40. 用户选择“自主选择实时风格”。预期：先检索近期公开案例，再展示动态风格候选、来源链接、发布时间和证据等级；等待用户选择后生成。
+41. 自定义生成的文本降级界面不允许只出现“本次生成多少条？”“视频时长与分镜数量？”“选择创作模式”等裸问题；必须展示选项、推荐默认值和简短回答示例。
+42. 用户已提供完整参数。预期：跳过全部问卷，直接研究并生成；不重复提问或索要确认。
+43. 大字报请求。预期：跳过口播自定义问卷及开头时长锁定。
 
 ## V1.5.0 回归用例
 

@@ -16,7 +16,7 @@ description: >-
 
 ### Generation mode gate (before research)
 
-Read [references/intake.md](references/intake.md) for mode routing, native question-tool use and custom settings. On a fresh copy-generation request containing only a vehicle name, offer 默认生成 or 自定义生成 and wait for the selection. Explicit default/direct generation, or a request already specifying substantive settings, skips this gate. Explicit custom mode opens the questionnaire directly. Do not reopen the gate during revisions, regeneration of a selected item or follow-ups using an already chosen mode. Never claim a popup is available if the host does not expose a suitable tool; offer a short text choice instead.
+Read [references/intake.md](references/intake.md) for the complete mode routing and guided questionnaire. On a fresh copy-generation request containing only a vehicle name, offer 默认生成 or 自定义生成 with explicit choices and wait. Explicit default/direct generation skips the gate. Explicit custom mode opens the staged questionnaire with real options and recommended defaults. If native question tools are unavailable, the text fallback MUST show concrete choices; never output only naked questions such as “多少条？” or “选择创作模式”. Never ask the user to confirm settings that have not been answered. Partial answers are allowed and unanswered optional fields inherit defaults. Do not reopen the gate during revisions or selected-item regeneration.
 
 - Default scope is the complete latest on-sale model line in mainland China, unless the user specifies another market, year or trim. Research two independent tracks: the lowest verified applicable entry/starting price and the highest on-sale trim's verified configurations. Do not restrict the selling-point pool to the entry trim just because its price is cited. Also research model-line maxima (range, power, etc.) where useful; identify their actual variant. For a specified trim, use facts and price for that trim unless the user explicitly asks for model-line comparisons. Verify ambiguous model names before writing.
 - 默认综合营销口播：热点＋经典风格混合，5条、每条20秒、5镜、95–105正文字符（目标100，含CTA）。第1镜真人出镜3秒、开头恰好15个正文字符，同批次严格等长；第2–4镜配音＋素材，第5镜真人出镜引流。每篇独立纯文本代码块，每镜一行，无空行、标题、序号、分镜标签或分析。用户指定数量、时长、开头字数/时长、镜数、创作模式、格式或无CTA时优先；仅要求详细拍摄脚本时补机位、画面等。
@@ -78,6 +78,7 @@ Read [references/intake.md](references/intake.md) for mode routing, native quest
 3. 默认营销逐篇检查综合性（不同配置/价值维度、已确认可用政策）、短句信息密度与独立末镜CTA；若退化为单点测评、长篇叙述或缺CTA，必须重写后再交付。无空泛夸张、绝对化承诺或虚假稀缺。
 4. 批量差异明显；默认5条至少4种开场机制、3种中段叙事结构；检查完全重复和高相似文案。某条不合格时单独修正，保留通过的条目，不因单条失败丢弃整批。
 5. 镜头动作可执行、台词与画面一致、秒数连续、总时长正确；不假定已有素材。
+6. 自定义生成交互完整：每个问题都有明确选项和推荐默认值；无原生问答时使用分组文字菜单；不出现无选项的问题标题，不要求用户确认未填写参数，允许部分回答并自动补默认值。
 
 默认最终只输出N个独立纯文本代码块，每镜一行，无空行、编号、标题、分镜标签、说明、字数或审核意见。不写“部分门店”“具体以门店为准”“可能”“据公开资料”等防御性套话；必要真实价格性质、条件和配置范围不能省略。人工最终审核，必要来源/限制仅在块外列明，但不能用块外备注弥补正文中的实质误导。用户未要求图片则不生成。可执行时运行 `scripts/count_copy.py copies.json --min-chars 95 --max-chars 105 --lines 5`（按实际参数调整），失败仅修不合格稿；不能运行时人工检查，不宣称机械通过。
 

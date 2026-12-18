@@ -2,66 +2,112 @@
 
 ## 1. Route the request
 
-Apply this only to new automotive copy-generation batches, not factual research, critiques, modifications of existing copy, selected-item regeneration, or a user who already chose a mode in the active task.
+Apply this only to a new automotive copy-generation task, not to factual research, edits to an existing script, selected-item regeneration, or follow-ups in an active task.
 
-- Explicit poster/headline requests (大字报、两段式、三段式) are standalone visual-copy tasks: skip the default/custom voiceover gate. Use copy-formats.md section 5, default to two lines and five variants if unspecified; three-line requests retain audience + whole-vehicle starting price + concrete offer. Do not ask duration, shots or voiceover length. If the user requests custom poster settings, ask only unresolved essential fields (line format, count, audience/region, price/offer if needed); fill optional fields from defaults.
+- **Bare vehicle name only:** show a clear choice between 默认生成 and 自定义生成, then wait. Default means 5 copies / 20 seconds / 5 shots / hot + classic hybrid / 3-second 15-character presenter opening / integrated marketing / model-line entry price + flagship selling points / verified current price and offers / rotating CTA.
+- **Explicit 默认生成 or direct request with enough settings:** skip the questionnaire and generate using supplied settings plus defaults.
+- **Explicit 自定义生成:** start the guided custom questionnaire below. Do not begin by printing bare question headings. Every question must include selectable options and a clearly marked recommended default.
+- **Poster/headline tasks:** two-line or three-line poster requests are independent tasks. Skip the voiceover questionnaire, opening lock and shot/duration questions.
+- **Follow-up edits:** do not reopen the mode selector or repeat questions already answered in this active task.
 
-- Bare model name or equivalent model-only invocation: offer one choice between 默认生成 and 自定义生成. Wait before research. 默认生成 preview: 5 copies / 20 seconds / 5 lines / 95–105 characters / integrated marketing / entry starting price and flagship features / varied CTA. 自定义生成 opens only missing preference questions.
-- Explicit default/direct/skip or a request already specifying substantive generation settings: skip the mode gate, respect explicit fields, fill the remaining optional fields from defaults. A user can say "$auto-hongxu <model> 默认生成" for immediate execution.
-- Explicit custom mode or a request for a questionnaire: skip the first selector and ask only unanswered settings. If custom settings are already complete, proceed directly.
-- A follow-up such as "regenerate number 2" or "change to live-room CTA" preserves the active settings and never reopens the mode gate unless the user requests a new setup.
+Generation mode and creative mode are different:
+- Generation mode answers: “默认生成还是自定义生成？”
+- Creative mode answers: “本批文案采用哪一种创意来源/风格策略？”
+Never conflate these two selectors.
 
-## 2. Native interface and fallback
+## 2. Interaction rules: native UI first, complete text fallback second
 
-Use a host-provided structured user-question tool only when it is actually available in the current turn and allowed by host instructions. This Skill does not install tools or create a custom modal. It defines the requested interaction.
+Use a structured user-question tool only if the current host actually exposes it and permits its use.
 
-- WorkBuddy: prefer the native question selector when exposed. WorkBuddy Enterprise SDK documents `AskUserQuestion` with questions, headers, options (label/description) and multiSelect. Use the actual exposed tool schema, not a fabricated call or hardcoded SDK invocation. Desktop availability depends on client version, model and mode. See https://www.codebuddy.cn/docs/workbuddy/Changelog and https://cloud.tencent.cn/document/product/1831/137037.
-- Codex: prefer `request_user_input` only when exposed and permitted in the current collaboration mode. Follow the tool's schema, typically 1-3 short questions per call and 2-3 mutually exclusive options each; the client may supply free-form Other. Never switch collaboration mode or modify client config on behalf of the user just to show a selector.
-- ChatGPT and other hosts: use a native choice/input interface if supplied and allowed. Otherwise use short text choices, e.g. A. 默认生成 / B. 自定义生成, and wait for the user's reply. If host instructions prohibit textual multiple-choice lists, ask one concise natural-language question instead.
-- Never simulate a real tool call with a code block or claim a popup was displayed merely because instructions exist. A user who cancels the task should not receive a generated batch; a user who chooses skip/default gets defaults. If the native tool fails, fall back once to text instead of repeatedly invoking it. Respect the host's handling of unanswered optional questions.
+- **Codex:** use request_user_input only when it is actually available in the current session and permitted by the current collaboration mode. Ask 1–3 concise questions per call. Each question must have real options, short descriptions and the recommended default. Do not assume the tool exists merely because the Skill mentions it.
+- **WorkBuddy:** use its actual exposed question tool and schema if available. Do not invent tool names or parameters.
+- **Other hosts:** use the actual native selector if provided and permitted.
 
-## 3. Custom questionnaire
+### Mandatory text fallback
 
-Ask in the user's language. Only ask fields not yet resolved. Group compatible questions (up to the tool's actual limit, preferably 2-3 per interaction); offer recommended defaults and free text where supported. No mandatory questionnaire for a user who chooses default. After answers are collected, fill skipped optional fields from defaults and generate without a redundant confirmation. Do not ask the user for technical field names.
+If no native question tool is available, use a compact numbered menu with explicit options. This is a hard requirement, not a stylistic preference.
 
-| Setting | Default | Suggested options / input |
-|---|---|---|
-| copy_type | Integrated marketing | Integrated marketing; offer-led marketing; scenario/dialogue; two-line poster; three-line poster; user-defined |
-| count | 5 | 3; 5; 10; custom integer |
-| duration_seconds | 20 | 15; 20; 30; custom positive seconds |
-| shot_count | 5 | 3; 5; 6; custom positive integer |
-| target_chars | duration × 5, about ±5 | 20 seconds: 95–105; 30 seconds: 145–155; approximate or exact custom count |
-| campaign_region | None | City/region explicitly provided for the campaign; optional, never guessed |
-| emphasis | Multiple selling points | Integrated; user-selected configuration themes; offer-focused |
-| vehicle_scope | Model line | Entry starting price + flagship features; specific trim (ask for name if needed) |
-| price_policy | Verified applicable starting price and offers | Include verified price/offers; omit price; user-provided price/offer and eligibility |
-| cta | Rotate channels | Rotate; live room; avatar DM; bottom-left link; showroom/test drive; no CTA |
-| creative_mode | Hot + classic hybrid | Hybrid (default); latest trends first; classic structures; user-select from live trend styles; adapt a reference video |
-| style | Automatically diversified, brand-fit styles | User-selected one or more styles; short/direct; high-energy; conversational; suspense; reversal; interview; first-person; user-defined |
-| opening_duration_seconds | 3 | 2; 3; 4; custom positive seconds |
-| opening_chars | round(opening seconds × 5); default 15 | Exact custom positive character count; explicit character count overrides derived count |
-| video_format | Presenter opening + voiceover/material montage + presenter CTA | Keep default; user-defined production structure |
-| output_format | One copyable text block per script | Plain blocks; detailed storyboard if explicitly requested; poster text |
+**Never output only naked prompts such as:**
+- “本次生成多少条文案？”
+- “视频时长与分镜数量？”
+- “选择创作模式”
+- “请确认以上自定义参数”
 
-默认创作模式为热点＋经典混合，不增加不必要的问答；用户进入自定义生成或明确要求选择创作模式时，提供 creative_mode 选择。自主选择风格必须先完成趋势扫描，再展示动态风格清单并等待用户选一种或多种。参考视频仿拍只分析用户提供且可访问的素材。默认开头真人出镜3秒、15个正文字符；用户自定义开头时长后按约5字符/秒计算字数，用户明确指定字数时以字数为准；同一批次开头必须严格等长。Group compatible questions; only ask unanswered preferences. If a poster type is selected, switch to poster-specific settings and omit voiceover duration, shots, target_chars, opening duration/characters and CTA defaults. For voiceover, quantity, total duration, shots and creative mode first; opening duration/characters, price/feature scope and CTA next if needed. Region and target count are optional: no region means non-local hook; no target means duration×5, about ±5. Explicit inputs skip redundant questions. Price and configuration tracks remain independent; a named trim narrows facts, omitting price does not remove CTA.
+Those lines are incomplete unless accompanied by options and recommended defaults.
 
-## 3.1 创作模式选项
+For every question:
+1. Show concrete options, not just the field name.
+2. Mark the default clearly, e.g. “推荐默认”.
+3. Allow custom/free-text answers.
+4. Tell the user they may answer only the fields they want to change.
+5. Unanswered optional fields inherit defaults; do not ask them to confirm defaults.
+6. Never say “请确认以上参数” before the user has actually supplied the requested values.
+7. Do not claim that a popup or interactive form appeared when only text was shown.
 
-- **热点＋经典混合（默认）**：5条时约2条热点启发、2条经典结构、1条品牌/车型最佳适配；按证据质量动态调整。
-- **最新热点优先**：优先最近7天，不足扩展30天；只用证据充分、适合汽车营销的风格。
-- **经典创作结构**：悬念、冲突、反转、痛点、对比、第一人称观察等成熟方式，不称为实时热点。
-- **自主选择风格**：先研究并展示5–8个当期风格候选，列明来源、发布时间和证据等级；用户可多选并分配给不同文案。
-- **参考视频仿拍**：分析用户提供的视频或可访问链接，抽取结构、节奏和镜头机制，原创汽车文案。
+## 3. Guided custom questionnaire
 
-如果用户选择“自主选择风格”，不得在趋势研究前要求其从静态模板中选择。用户可说“创作模式：最新热点优先”“创作模式：自主选择风格”等直接指定；已明确的模式无需重复询问。
+Ask in short stages, no more than 3 fields in one interaction. If the user supplies several or all settings in one message, skip the corresponding stages. If the user answers only some fields, retain those answers and fill unanswered optional fields from the defaults after the final stage. Do not ask the same field twice.
 
-## 4. Effective request
+### Stage 1 — batch size and structure
 
-Merge explicit user instructions > questionnaire answers > existing applicable preferences > defaults. Store the resulting settings only in the active task context. Proceed with research, fact pack, copy and quality checks from SKILL.md. Verify numbers, price eligibility and trim scope, then produce the requested number of clean copy blocks. If the user selects custom details conflicting with one another, ask only the one necessary clarifying question. Do not show questionnaire metadata, result schema, setting summary or technical logs inside the final copy blocks.
+Show all three questions with options:
 
+1. **文案数量：** 3条 / **5条（推荐默认）** / 10条 / 自定义数量。
+2. **单条视频时长：** 15秒 / **20秒（推荐默认）** / 30秒 / 自定义时长。
+3. **分镜数量：** 3镜 / **5镜（推荐默认）** / 6镜 / 自定义数量。
 
-## 5. 数据整合策略：车系综合感知 (Model-line Aggregation)
-在提取和整理事实包时，必须建立“车系整体价值”的认知框架：
-- 独立核验车系入门起售价和最高在售配置、车系最高指标，保留内部版本及来源对应；合并为车系级营销素材库，不合并为虚构车辆。
-- 依据车型、受众和主推政策动态排序HIGH/MEDIUM/LOW，优先高转化卖点；边缘参数不为凑字数使用，但商用车装载、经济车型用车成本等相关事实可作为核心卖点。
-- 不罗列配置等级；按 marketing-conversion.md 统一表达真实车系范围，不遗漏实际高阶卖点，不夸大起售价对应配置。
+Example reply: “5条、20秒、5镜”。If the user replies “默认” or leaves any of these blank, use the recommended value for that field.
+
+### Stage 2 — creative mode, presenter opening and marketing direction
+
+After Stage 1 is answered (or defaults are accepted), ask:
+
+1. **创作模式：**
+   - A. **热点＋经典混合（推荐默认）**：近期热点创意与成熟营销结构结合。
+   - B. 最新热点优先：重点研究最近7天，必要时扩展至30天。
+   - C. 经典创作结构：悬念、冲突、反转、痛点、对比、第一人称等成熟方法。
+   - D. 自主选择实时风格：先联网研究，再展示当期风格候选供多选。
+   - E. 参考视频仿拍：分析用户提供的视频/链接，提炼结构后原创改编。
+2. **真人开头时长：** 2秒 / **3秒（推荐默认）** / 4秒 / 自定义。默认3秒对应15个正文字符；按约5个正文字符/秒换算，用户明确指定开头字数时以字数为准。
+3. **营销方向：** **综合营销（推荐默认）** / 政策促销 / 剧情对话 / 用户自定义。
+
+Example reply: “A、3秒、综合营销”。Do not treat creative mode as the same thing as marketing direction.
+
+### Stage 3 — conversion and optional region
+
+Ask only if these settings have not already been supplied:
+
+1. **结尾引流方式：** **多渠道轮换（推荐默认）** / 直播间 / 头像私信 / 左下角链接 / 到店试驾 / 不需要CTA。
+2. **价格政策：** **联网研究最新适用售价及权益（推荐默认）** / 不写价格 / 仅使用我提供的政策。
+3. **投放地域（可选）：** 输入城市/地区；留空表示不指定地域，不得自行猜测。
+
+The default vehicle scope is the full model line: independently verify the entry starting price and the highest on-sale trim's selling points, without implying flagship equipment is included in the entry price. Output defaults to clean copyable text blocks; detailed storyboard is generated only when requested.
+
+### Partial answers and completion
+
+- The user can answer any subset, e.g. “10条，其余默认”. Keep 10 and fill the rest with defaults.
+- Do not ask for confirmation of a settings summary. Once all requested answers are collected, or the user accepts defaults, proceed directly to research and generation.
+- Ask one concise clarifying question only if two explicit settings conflict or an essential fact such as vehicle identity is ambiguous.
+- If the user says “直接按默认生成”, stop the questionnaire and generate immediately.
+
+## 4. Live-style selection and reference-video handling
+
+- If the user chooses creative mode D (自主选择实时风格), first research current public trends. Then show 5–8 dynamic style candidates with the source link, publication date and evidence grade (hot trend / rising style / observation sample / classic structure). Wait for the user's selection before generating.
+- Never present a static style list as if it were the result of live research.
+- If the user chooses E (参考视频仿拍) but has not provided a link or file, ask for that one missing source. Analyse only accessible or supplied material; abstract the hook, narrative structure, rhythm and shot logic, then write original automotive copy.
+- If no trend source can be accessed, state the limitation and use proven classic structures. Do not pretend to have checked current viral videos.
+
+## 5. Existing preferences and output
+
+Merge instructions in this order: explicit current-turn instructions > questionnaire answers > active-task answers > defaults. Default values:
+- 5 copies, 20 seconds, 5 shots.
+- Hot + classic hybrid.
+- Presenter opening: 3 seconds / 15 body characters, equal length across the batch.
+- Integrated marketing.
+- Full model-line scope: entry starting price + verified flagship selling points, with accurate scope.
+- Current price/policy research enabled.
+- Multi-channel CTA rotation.
+- No assumed campaign region.
+- Copyable plain-text blocks.
+
+A revision or selected-item regeneration preserves active settings and does not reopen the questionnaire. Do not show intake metadata inside final copy blocks.
