@@ -1,113 +1,70 @@
-# Generation Intake | Default and Custom
+# Generation Intake | 制作类型优先的交互流程
 
-## 1. Route the request
+## 1. 任务路由与优先级
 
-Apply this only to a new automotive copy-generation task, not to factual research, edits to an existing script, selected-item regeneration, or follow-ups in an active task.
+新一批汽车短视频文案严格按阶段推进：**制作类型 → 规格参数 → 创作参数（品牌/车型近期热点话题与文案风格推荐） → 转化参数 → 核验、生成、质检**。先选怎么拍，再选写多少、怎么写、如何转化。不得在仅收到车型时先问默认/自定义、数量、时长或营销方向。制作类型、创作模式、营销方向三者独立。
 
-- **Bare vehicle name only:** show a clear choice between 默认生成 and 自定义生成, then wait. Default means 5 copies / 20 seconds / 5 shots / hot + classic hybrid / 3-second 15-character presenter opening / integrated marketing / model-line entry price + flagship selling points / verified current price and offers / rotating CTA.
-- **Explicit 默认生成 or direct request with enough settings:** skip the questionnaire and generate using supplied settings plus defaults.
-- **Explicit 自定义生成:** start the guided custom questionnaire below. Do not begin by printing bare question headings. Every question must include selectable options and a clearly marked recommended default.
-- **Poster/headline tasks:** two-line or three-line poster requests are independent tasks. Skip the voiceover questionnaire, opening lock and shot/duration questions.
-- **Follow-up edits:** do not reopen the mode selector or repeat questions already answered in this active task.
+- 仅输入车型、车型加“自定义生成”：进入阶段1，等待类型选择。已明确制作类型时跳过阶段1；按顺序只询问尚未确定的阶段。
+- 明确“默认生成”“直接生成”“其余默认”或提供足够完整参数且要求直接执行：跳过用户可省略的问答，继承已指定类型；类型缺失时保留历史默认“快剪·真人首尾”。仍需完成相应事实研究和趋势研究；直接生成不强制额外展示推荐菜单。
+- 指定了部分参数但未要求直接生成：保留已填写字段，按阶段顺序询问缺项。后续修改、单条重做保留已选设置，不重开问卷。
+- 两段/三段式大字报、事实研究、批评与改稿等独立任务不进入视频制作类型问卷，不套用开头锁定。
 
-Generation mode and creative mode are different:
-- Generation mode answers: “默认生成还是自定义生成？”
-- Creative mode answers: “本批文案采用哪一种创意来源/风格策略？”
-Never conflate these two selectors.
+## 2. 交互界面
 
-## 2. Interaction rules: native UI first, complete text fallback second
+实际存在且允许的宿主原生问答工具优先；没有时必须显示完整文字选项、推荐值及回复示例。Codex 仅在实际可用时使用 request_user_input；WorkBuddy 使用实际暴露的问答工具及真实 schema。不虚构弹窗，不修改宿主模式或配置。每轮最多3个字段，选项数量服从真实工具约束；选项较多时先展示完整文字目录，再用原生工具分组或接受文字编号，不省略模式。工具失败时退回一次文字菜单。
 
-Use a structured user-question tool only if the current host actually exposes it and permits its use.
+禁止只有“请选择类型”“选择创作模式”等空问题标题。每个问题必须有实际可选值；允许自定义与部分回答。“其余默认”明确结束后续可选问答，不需要再确认；单个阶段内未回答的可选字段用默认值，不把局部回答误作跳过全部后续阶段。不要重复询问已回答参数。遇到会影响执行的明确约束冲突，只问一个必要问题。
 
-- **Codex:** use request_user_input only when it is actually available in the current session and permitted by the current collaboration mode. Ask 1–3 concise questions per call. Each question must have real options, short descriptions and the recommended default. Do not assume the tool exists merely because the Skill mentions it.
-- **WorkBuddy:** use its actual exposed question tool and schema if available. Do not invent tool names or parameters.
-- **Other hosts:** use the actual native selector if provided and permitted.
+## 3. 阶段1：文案制作类型（第一轮唯一问题）
 
-### Mandatory text fallback
+向用户展示两大类型，快剪含两个子类型，可直接用 A1/A2/B 选择；若用户只选 A，紧接询问快剪子类型，不问规格。可将下面菜单直接显示：
 
-If no native question tool is available, use a compact numbered menu with explicit options. This is a hard requirement, not a stylistic preference.
+**请选择本次视频文案类型：**
 
-**Never output only naked prompts such as:**
-- “本次生成多少条文案？”
-- “视频时长与分镜数量？”
-- “选择创作模式”
-- “请确认以上自定义参数”
+- A. 快剪
+  - A1. 普通快剪：汽车素材拼接＋全程配音，无需真人出镜，节奏快、信息密度高。
+  - A2. 真人首尾快剪（沿用历史默认）：第一镜真人口播开头，中段素材＋配音，最后一镜真人口播引流。开头默认3秒、15正文字符，同批严格等长。
+- B. 精剪：以真人出镜口播、互动或场景演绎为主，车型细节素材辅助，强调自然语言、表现力和叙事节奏。
 
-Those lines are incomplete unless accompanied by options and recommended defaults.
+回复“A1”“A2”“B”或完整类型名称。也可同时提供规格等参数。第一轮不同时询问数量、时长、镜头、风格或引流。用户选择 A1 时不得套用真人首尾的时长锁；选择 B 时不得把中段自动改为纯配音。
 
-For every question:
-1. Show concrete options, not just the field name.
-2. Mark the default clearly, e.g. “推荐默认”.
-3. Allow custom/free-text answers.
-4. Tell the user they may answer only the fields they want to change.
-5. Unanswered optional fields inherit defaults; do not ask them to confirm defaults.
-6. Never say “请确认以上参数” before the user has actually supplied the requested values.
-7. Do not claim that a popup or interactive form appeared when only text was shown.
+## 4. 阶段2：文案规格
 
-## 3. Guided custom questionnaire
+类型确认后再展示规格，每轮最多3个字段，优先三项：
+1. 数量：3条 / 5条（推荐默认） / 10条 / 自定义。
+2. 总时长：15秒 / 20秒（推荐默认） / 30秒 / 自定义。
+3. 分镜数：3镜 / 5镜（推荐默认） / 6镜 / 自定义。
 
-Ask in short stages, no more than 3 fields in one interaction. If the user supplies several or all settings in one message, skip the corresponding stages. If the user answers only some fields, retain those answers and fill unanswered optional fields from the defaults after the final stage. Do not ask the same field twice.
+可回复“5条、20秒、5镜”。默认20秒95–105正文字符、30秒145–155；其他时长约5字符/秒±5。精剪为保证真人自然表达，可建议按实际试读自定义字数/语速，默认规格仍沿用旧版，不擅自更改。字数不是实际时长证明。
 
-### Stage 1 — batch size and structure
+A2 在规格阶段同时说明默认开头3秒/15字、结尾3秒（时间目标），用户可在同一回复指定开头时长/字数、固定CTA原话、结尾时长或字数；如果仍需确认，单独在本阶段问一个合并问题并给选项：2秒/10字、3秒/15字（默认）、4秒/20字、自定义。只有 A2 默认强制开头等长。若镜数少于3或首尾时长占满总时长，要求调整；至少留一个中段镜头。A1、B 不主动问首尾锁定，除非用户明确指定。
 
-Show all three questions with options:
+## 5. 阶段3：创作参数（先推荐，再选择）
 
-1. **文案数量：** 3条 / **5条（推荐默认）** / 10条 / 自定义数量。
-2. **单条视频时长：** 15秒 / **20秒（推荐默认）** / 30秒 / 自定义时长。
-3. **分镜数量：** 3镜 / **5镜（推荐默认）** / 6镜 / 自定义数量。
+规格确定后，先核实品牌、车型定位、目标客群与公开近期趋势；不要求用户自行提供这些信息（车型确实歧义时除外）。默认检索近7天，样本不足扩至30天，使用 trend-style-engine.md 的来源、证据和真实性规则。仅使用可访问且获准的资料；不编造热度或把旧样本冒充当前热点。选择经典或明确不联网时，不宣称实时热点已核验；自主选择模式仍需遵守实际联网限制。
 
-Example reply: “5条、20秒、5镜”。If the user replies “默认” or leaves any of these blank, use the recommended value for that field.
+**先向用户展示当期推荐，再收集创作模式。** 推荐包含两个独立列表：
+- 近期热点话题：尽量3–5个可核实且适合该品牌/车型的近期话题，包括汽车行业、消费场景、生活方式或跨行业热点。每项给话题、平台/原链接、发布日期或检索日期、证据等级、与该车的结合角度；缺少可核实样本时直接说明，仅提供非实时创意备选。
+- 文案风格：尽量3–5个当期适配风格，兼顾近期趋势启发与经典结构；每项写简短开头机制、中段叙事、制作类型适配及推荐理由。能从真实样本提炼的风格附来源和日期；经典结构注明“经典”，不是最新热点。推荐基于车型实际客群、品牌调性和选定制作类型，不能只是静态通用榜单。不要将两个列表混成同一种东西。
 
-### Stage 2 — creative mode, presenter opening and marketing direction
+然后提供创作模式（可按实际工具分组，必须完整展示）：
+- A. 热点＋经典混合（推荐默认）：动态结合近期可核验热点和经典创意；5条约2+2+1，质量优先。
+- B. 最新热点优先：优先7天内、必要时30天内有证据且适配的趋势。
+- C. 经典创作结构：使用成熟结构，不冒充实时热门。
+- D. 自主选择风格：从已展示的真实推荐中选择一个或多个话题/风格，允许指定分配或新增要求。若候选不足，诚实说明，不虚构；必要时再补真实样本。
+- E. 参考视频仿拍：分析用户提供的可访问原始视频/链接，提炼结构和节奏并原创改编；缺参考时仅问该来源。
 
-After Stage 1 is answered (or defaults are accepted), ask:
+允许用户回复“A，话题T1、T3，风格S2、S4”或仅“A”。每个话题用 T1/T2 等编号，每个风格用 S1/S2 等编号；不选具体项时，自动采用最适配组合，不强行蹭热点。选择D且未指定风格时等待用户选择，不用静态列表替代。选择后不重复研究同一批尚有效的趋势材料。若参考不可读或联网受限，如实说明，给可执行替代。用户已明确某模式时仍按流程推荐话题/风格供其确认选择，除非明确要求直接生成或不需要推荐；不再次询问已确定模式。
 
-1. **创作模式：**
-   - A. **热点＋经典混合（推荐默认）**：近期热点创意与成熟营销结构结合。
-   - B. 最新热点优先：重点研究最近7天，必要时扩展至30天。
-   - C. 经典创作结构：悬念、冲突、反转、痛点、对比、第一人称等成熟方法。
-   - D. 自主选择实时风格：先联网研究，再展示当期风格候选供多选。
-   - E. 参考视频仿拍：分析用户提供的视频/链接，提炼结构后原创改编。
-2. **真人开头时长：** 2秒 / **3秒（推荐默认）** / 4秒 / 自定义。默认3秒对应15个正文字符；按约5个正文字符/秒换算，用户明确指定开头字数时以字数为准。
-3. **营销方向：** **综合营销（推荐默认）** / 政策促销 / 剧情对话 / 用户自定义。
+## 6. 阶段4：转化参数
 
-Example reply: “A、3秒、综合营销”。Do not treat creative mode as the same thing as marketing direction.
+创作模式及所需风格选择完成后，再问尚未确定的字段（最多3个一组）：
+1. 营销方向：综合营销（默认） / 政策促销 / 指定核心卖点 / 剧情或场景 / 自定义。
+2. 价格政策：联网核验当前售价及权益（默认） / 不写价格 / 仅使用用户提供的政策。
+3. 引流方式：多渠道轮换（默认） / 直播间 / 头像私信 / 左下角链接 / 到店 / 无CTA / 固定原话。
 
-### Stage 3 — conversion and optional region
+投放地域、指定车款、具体卖点、受众、字数、输出格式等可随时补充；仅在确实需要时追加一组或一个问题。地域未填不猜城市。车系范围默认入门真实起售价与最高在售配置分别核验，不暗示入门价包含高阶配置。最终稿默认每条独立纯文本代码块，一镜一行；用户要求详细拍摄脚本时才添加画面和机位。
 
-Ask only if these settings have not already been supplied:
+## 7. 完成与继承
 
-1. **结尾引流方式：** **多渠道轮换（推荐默认）** / 直播间 / 头像私信 / 左下角链接 / 到店试驾 / 不需要CTA。
-2. **价格政策：** **联网研究最新适用售价及权益（推荐默认）** / 不写价格 / 仅使用我提供的政策。
-3. **投放地域（可选）：** 输入城市/地区；留空表示不指定地域，不得自行猜测。
-
-The default vehicle scope is the full model line: independently verify the entry starting price and the highest on-sale trim's selling points, without implying flagship equipment is included in the entry price. Output defaults to clean copyable text blocks; detailed storyboard is generated only when requested.
-
-### Partial answers and completion
-
-- The user can answer any subset, e.g. “10条，其余默认”. Keep 10 and fill the rest with defaults.
-- Do not ask for confirmation of a settings summary. Once all requested answers are collected, or the user accepts defaults, proceed directly to research and generation.
-- Ask one concise clarifying question only if two explicit settings conflict or an essential fact such as vehicle identity is ambiguous.
-- If the user says “直接按默认生成”, stop the questionnaire and generate immediately.
-
-## 4. Live-style selection and reference-video handling
-
-- If the user chooses creative mode D (自主选择实时风格), first research current public trends. Then show 5–8 dynamic style candidates with the source link, publication date and evidence grade (hot trend / rising style / observation sample / classic structure). Wait for the user's selection before generating.
-- Never present a static style list as if it were the result of live research.
-- If the user chooses E (参考视频仿拍) but has not provided a link or file, ask for that one missing source. Analyse only accessible or supplied material; abstract the hook, narrative structure, rhythm and shot logic, then write original automotive copy.
-- If no trend source can be accessed, state the limitation and use proven classic structures. Do not pretend to have checked current viral videos.
-
-## 5. Existing preferences and output
-
-Merge instructions in this order: explicit current-turn instructions > questionnaire answers > active-task answers > defaults. Default values:
-- 5 copies, 20 seconds, 5 shots.
-- Hot + classic hybrid.
-- Presenter opening: 3 seconds / 15 body characters, equal length across the batch.
-- Integrated marketing.
-- Full model-line scope: entry starting price + verified flagship selling points, with accurate scope.
-- Current price/policy research enabled.
-- Multi-channel CTA rotation.
-- No assumed campaign region.
-- Copyable plain-text blocks.
-
-A revision or selected-item regeneration preserves active settings and does not reopen the questionnaire. Do not show intake metadata inside final copy blocks.
+显式用户要求 > 当前问答答案 > 本任务已确定参数 > 默认值。无需再要求确认已经填完的参数。阶段4完成后直接进行事实核验、创作、质检及交付。若用户选择“其余默认”，自动填补未指定字段；若缺少 E 模式必要参考或有明确冲突，则只询问该项。推荐过程和来源在生成前的阶段3展示；最终文案块不混入选项、标签或技术日志。用户选定的制作类型贯穿创意、叙事、音轨安排和质量验收。

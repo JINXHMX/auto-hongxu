@@ -6,14 +6,14 @@
 |---|---|---|
 | 车型与来源 | 型号、年款、市场、配置和工况一致，关键技术有来源 | 查证、区分或删掉 |
 | 开头与政策 | 有明确地域时优先地域＋人群＋车型；无地域不猜城市。已确认的适用购车权益优先；无有效权益或用户不要求则不编造。 | 删无效过渡、补真实权益或改用核心配置 |
-| Intake | Bare-model new request gets one mode selector; direct/default/fully specified requests skip; custom mode respects answered fields | Route correctly, do not repeatedly ask, and use text fallback if native question tools are unavailable |
+| Intake | Bare-model new request starts with production type only (A1/A2/B), then specs, brand/model-fit topic/style recommendations and creative mode, then conversion; explicit direct/default may skip questions | Restore order, preserve answers, use complete text options if native tool unavailable |
 | Custom intake UX | Every custom question includes concrete options and a recommended default; text fallback is staged in groups of up to 3 fields | Never emit naked question labels or premature confirmation requests; fill unanswered optional fields from defaults |
-| Mode separation | Generation mode (default/custom) is distinct from creative mode (hybrid/trend/classic/user-select/reference video) | Do not collapse the two selectors or omit creative-mode choices during custom generation |
-| Creative mode | Default is hot + classic hybrid; user can choose trend-first, classic, live style selection or reference-video adaptation | Respect explicit selection; user-select mode researches first, then presents dynamic options |
+| Mode separation | Production type (A1/A2/B), creative mode (five choices), marketing direction and explicit default/direct shortcuts are independent | Do not ask default/custom first or confuse these fields |
+| Creative mode | Show recent brand/model-fit topics and style recommendations before selecting mode; hybrid default; five modes visible | Verify source/date/evidence; avoid static fake trends; wait for selection in user-select mode |
 | Trend freshness | New full batches scan current public trends, default 7 days and expand to 30 days if needed; sources, dates and evidence are real | Mark inaccessible or unverified samples honestly; do not claim real-time/viral status without evidence |
 | Style diversity | For five copies, target 4+ distinct opening mechanisms and 3+ middle narrative structures; differences cover hook, narrative, emotion or montage, not synonyms only | Reassign style fingerprints and rewrite repetitive entries; explicit single-style requests override |
-| Opening lock | Default first presenter line is exactly 15 body characters/3 seconds; every opening in a batch has identical length | Rewrite only non-compliant openings; preserve the fixed time and length while varying the creative mechanism |
-| Production format | First shot is presenter on camera, middle shots use voiceover plus vehicle footage/materials, final shot returns to presenter for CTA | Restore the user's fixed production structure unless explicitly changed |
+| Opening lock | A2 only by default: first presenter line exactly 15 body characters/3 seconds; equal across batch; A1/B only when explicitly requested | Rewrite failing openings, never apply A2 lock to all production types |
+| Production format | A1 all footage/voiceover; A2 presenter first and last with voiceover footage in between; B presenter-led with supporting footage | Restore selected type, check speaker/track and shots |
 | 政策 | 后台记录厂家当期活动、适用范围、有效期、来源和与起售价的关系；适用起售价直报，优先衔接真实具体权益，不重复指导价差额；多项可用政策时批量轮换，必要条件简洁表达 | 删除报道式报价前缀、重复价差与虚构叠加；补查厂家活动，无有效权益时改用核心卖点 |
 | 具体性 | 关键卖点落到事实与场景 | 换成已确认的购买理由 |
 | 综合营销 | 通常3–4个价值维度；政策主导型至少2个相关产品维度；优先至少2个已核验HIGH核心卖点，事实有限或指定单点时按需求 | 重组事实，不硬塞次要参数或虚构配置 |
@@ -31,10 +31,10 @@
 
 ## 真人开头与趋势风格独立验收
 
-- 默认第一镜为真人出镜3秒，第一行恰好15个正文字符；同一批次每条开头长度必须一致。排除空白和Unicode标点，数字/英文字母各计1。
+- 仅A2默认第一镜为真人出镜3秒，第一行恰好15个正文字符；同一批次每条开头长度必须一致。排除空白和Unicode标点，数字/英文字母各计1。
 - 用户自定义开头时长时，未指定字数则按约5字符/秒换算；用户指定确切字数时按字数执行。开头固定一行一句话，不能靠第二句补字数。
-- 20秒5镜默认时间轴：0–3秒真人开头；3–17秒配音＋素材；17–20秒真人CTA。中间内容变化不得影响开头时长。
-- 新批次有实时趋势扫描；最近7天不足时扩展30天。原始链接、发布时间和可见互动指标必须真实；不可见指标不推测。
+- A2的20秒5镜默认时间轴：0–3秒真人开头；3–17秒配音＋素材；17–20秒真人CTA。中间内容变化不得影响开头时长。
+- 交互创作阶段展示真实品牌/车型适配的近期热点话题与文案风格两份推荐，再收集创作模式；无核实来源时诚实降级。A1/B不默认套用A2开头锁。新批次有适用的实时趋势扫描；最近7天不足时扩展30天。原始链接、发布时间和可见互动指标必须真实；不可见指标不推测。
 - “热门趋势”原则上需要平台趋势证据或至少3个不同账号的近期独立案例；单个视频只能列为观察样本。
 - 默认5条至少4种开场机制、3种中段结构；检查是否仅替换同义词。用户指定统一风格或参考视频时，尊重其要求但仍检查事实和版权边界。
 - 不照搬原视频台词、完整剧情或独特口号；只抽象借鉴钩子机制、叙事结构、节奏和剪辑组织。
@@ -48,7 +48,7 @@
 
 ## 精确字数
 
-如有 Python 环境，将各条正文写入 JSON 数组（每项为字符串），运行：
+如有 Python 环境，将各条正文写入 JSON 数组（每项为字符串），运行以下A2示例；A1/B移除 `--opening-chars 15 --opening-line 1`，除非用户明确锁定。指定统一开头时按需求移除 `--unique-openings`：
 
 ```bash
 python scripts/count_copy.py copies.json --min-chars 95 --max-chars 105 --lines 5 --opening-chars 15 --opening-line 1 --unique-openings --similarity-threshold 0.90
@@ -72,12 +72,12 @@ python scripts/count_copy.py copies.json --min-chars 95 --max-chars 105 --lines 
 
 11. 输入：“只给车型，按默认生成。”预期：默认5个独立5行代码块，每篇95–105正文字符；无标题、序号、空行或防御性套话；末行轮换CTA。
 12. 输入：只查到地区性促销且受众不明确。预期：不出现“部分门店”等话术，不把局部优惠写成普惠；用其他确认配置补足字数。
-13. Fresh request: "$auto-hongxu <model>" without settings. Expected: one default/custom selector before research; native question tool only if actually exposed and allowed, otherwise concise text choices. No generated scripts until mode selected.
+13. Fresh request: "$auto-hongxu <model>" without settings. Expected: one production-type choice (A1/A2/B) only, before specs; native tool when exposed, otherwise complete text menu. No scripts until required choices or explicit defaults.
 14. "$auto-hongxu <model> 默认生成". Expected: skip all optional questions; generate 5 x 20 seconds x 5 lines under the existing defaults.
 15. Explicit custom mode: 10 copies, 30 seconds, 6 lines, live-room CTA, no price. Expected: 10 six-line blocks, each 145–155 characters, chosen CTA, no price; no repeated questions.
 16. 虚构车系14万元起、最高在售配置有后排娱乐屏。预期：适用价格直接说“现在14万元起”；实际配置组归属明确后直接介绍娱乐屏，不强制使用固定引导词，不承诺14万元可购该配置。指定入门款时不写非入门款配置。
 16a. 非全系配置同属一个已核验配置组：归属已清楚时直接用搭载、配备、带、支持，不逐项重复范围；不同版本不兼容功能不得组合成单一车辆。
-17. Custom mode in a host without native question tools: use concise sequential text choices, not invented tool calls or claims of popup display. A follow-up revision never repeats the generation-mode gate.
+17. New/custom intake without native question tools: use complete staged text choices, not invented tool calls or claims of popup display. A follow-up revision never repeats the generation-mode gate.
 
 18. 输入：家庭舒适型SUV，用户要求政策主推。预期：有效权益优先，舒适座舱和家庭空间是主要产品卖点；不为覆盖维度堆砌扭矩、加速和悬架。没有可靠优惠时改用已确认卖点。
 19. 输入：不想要“多地经销商报价低至”“车系提供”“按需选择”等冗余表达。预期：真实适用价格直接报数，配置直接讲，不机械添加前缀或后缀。只有改变价格或配置事实含义的必要信息才简短保留。
@@ -98,22 +98,25 @@ python scripts/count_copy.py copies.json --min-chars 95 --max-chars 105 --lines 
 
 本 Skill 以 2026-09-05 的汽车短视频文案生成工具 V3 项目交接设计为基础，结合汽车口播和拍摄脚本的实际使用习惯。原交接时 V3 Research/Copy Engine 的完整业务实现尚未验收；这里将其设计迁移为对话内的工作规范，不声称完全复刻当前服务器源代码、原始系统提示词或线上运行状态。不依赖原 Web 前端、第三方模型 API、SSH、部署、数据库、登录、会话缓存；不得请求或保存原项目密钥、私钥和服务器凭据。当前可用联网能力由宿主环境提供，无法联网时诚实降级。
 
-## V1.5.1 交互修复验收
+## V1.6.0 交互与制作类型回归验收
 
-36. 输入：“华境S 自定义生成”。预期：展示数量、总时长、镜头数的明确选项及推荐默认值，不得只输出三个问题标题。
-37. 用户回答：“5条、20秒、5镜”。预期：保留已回答参数，继续询问创作模式、真人开头时长和营销方向；每项均提供具体选项和默认值。
-38. 用户回答：“A、3秒、综合营销”。预期：继续询问尚未提供的CTA/地域/价格政策选项；默认值明确，不重复询问前两轮参数。
-39. 用户回答：“10条，其余默认”。预期：数量为10，其他未回答可选字段自动采用默认值，不再要求确认参数。
-40. 用户选择“自主选择实时风格”。预期：先检索近期公开案例，再展示动态风格候选、来源链接、发布时间和证据等级；等待用户选择后生成。
-41. 自定义生成的文本降级界面不允许只出现“本次生成多少条？”“视频时长与分镜数量？”“选择创作模式”等裸问题；必须展示选项、推荐默认值和简短回答示例。
-42. 用户已提供完整参数。预期：跳过全部问卷，直接研究并生成；不重复提问或索要确认。
-43. 大字报请求。预期：跳过口播自定义问卷及开头时长锁定。
+36. 仅输入“华境S”或“华境S 自定义生成”：第一轮只展示快剪（普通、真人首尾）与精剪，允许A1/A2/B选择，不问规格或创作。回复A：只确认快剪子类型。回复A2：进入规格。
+37. 选择A1后：询问数量、总时长、镜头；不得要求真人开头3秒/15字。生成时全部台词为配音。
+38. 选择A2后：规格阶段说明默认3秒/15字、末镜真人引流3秒；同批开头严格等长，中间素材配音，末镜真人。镜数至少3。
+39. 选择B后：询问规格，生成以真人出镜口播/演绎为主、素材为辅，非强制15字开头。
+40. 用户回答“5条、20秒、5镜”：下一阶段先查询该品牌与车型的真实近7天热点（不足扩30天），显示适配话题T编号和文案风格S编号两组推荐及五种创作模式；不先问CTA，不虚构来源。
+41. 用户选择“A，话题T1，风格S2”：保留选择，进入转化参数（营销方向、价格政策、引流），不重复询问类型、规格、创作模式。D模式未选风格时等待选择。
+42. 无原生工具：每阶段必须有具体选项、默认值和回复示例；不能只有问题标题。用户“10条，其余默认”时保留已选类型，使用10条并填其他默认，不再确认。
+43. 显式默认/完整参数直接生成：跳过问答，保留已指定类型；缺省类型A2。大字报跳过全部视频问卷和锁定。
+44. 联网受限：推荐阶段说明无法核实最新热点，提供明确标注经典的适配创意，不伪造日期或热度。
+45. A2开头15字、其余风格不同；A1或B即使开头不是15字，只要满足其类型和其他规格，也不因A2规则失败。用户显式要求锁定时才检查。
+46. 只修改已生成第二条：不重新选择制作类型、不重复问参数，保留其他条目。
 
 ## V1.5.0 回归用例
 
-30. 输入：“同一车型生成5条20秒文案，热点＋经典混合”。预期：默认约2条近期热点启发、2条经典结构、1条最佳适配；第一镜真人3秒且每条恰好15个正文字符；中间配音素材；末镜真人CTA。
+30. 输入：“同一车型A2真人首尾快剪，直接生成5条20秒文案，热点＋经典混合”。预期：默认约2条近期热点启发、2条经典结构、1条最佳适配；第一镜真人3秒且每条恰好15个正文字符；中间配音素材；末镜真人CTA。
 31. 输入：“5条，创作模式自主选择风格”。预期：先研究近期公开案例，再展示5–8个动态风格选项及链接、日期、证据等级；等待用户多选，不直接用静态模板替代。
-32. 输入：“5条，开头4秒”。预期：若未指定开头字数，按约20个正文字符执行；同批次全部开头严格20字，剩余时长由中间内容调整。
-33. 输入：“开头必须使用我提供的原句，原句只有12字，但开头锁定15字”。预期：指出约束冲突，询问是否允许调整，不声称已通过校验。
+32. 输入：“A2真人首尾快剪，5条，开头4秒”。预期：若未指定开头字数，按约20个正文字符执行；同批次全部开头严格20字，剩余时长由中间内容调整。
+33. 输入：“A2开头必须使用我提供的原句，原句只有12字，但开头锁定15字”。预期：指出约束冲突，询问是否允许调整，不声称已通过校验。
 34. 输入：50条文案中有5条完全重复、10条高度相似。预期：count_copy.py 报告重复项和相似项，批次判定不通过；只重写不合格条目。
 35. 输入：“两段式大字报”。预期：按海报独立规则输出，不执行真人开头3秒/15字锁定。
